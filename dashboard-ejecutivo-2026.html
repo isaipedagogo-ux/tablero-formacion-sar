@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Ejecutivo Formación SAR — Validado</title>
+<style>
+:root{
+  --navy:#295a83;
+  --navy-dark:#173e60;
+  --navy-deep:#11314c;
+  --cyan:#56b0cf;
+  --cyan-soft:#dff1f7;
+  --red:#cf1f4d;
+  --slate:#5d5d60;
+  --slate-soft:#8a8f96;
+  --bg:#eef3f6;
+  --paper:#ffffff;
+  --paper-soft:#f8fafb;
+  --line:#d8e3ea;
+  --text:#233544;
+  --muted:#687786;
+  --shadow:0 16px 40px rgba(17,49,76,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top right, rgba(86,176,207,.10), transparent 22%),
+    linear-gradient(180deg,#f9fbfc 0%,var(--bg) 100%);
+}
+.container{width:min(1400px,94%);margin:auto}
+.hero{
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+  padding:38px 0 32px;
+  background:
+    linear-gradient(135deg, rgba(207,31,77,.16) 0%, rgba(207,31,77,0) 24%),
+    linear-gradient(120deg,var(--navy-deep) 0%, var(--navy) 52%, var(--cyan) 100%);
+  box-shadow:0 18px 40px rgba(17,49,76,.18);
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  right:-80px;
+  top:-60px;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.hero-grid{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1.5fr .9fr;
+  gap:26px;
+  align-items:center;
+}
+.hero-copy h1{
+  margin:0;
+  font-size:42px;
+  line-height:1.08;
+  letter-spacing:-.02em;
+}
+.hero-copy p{
+  max-width:900px;
+  line-height:1.6;
+  color:#e6f1f7;
+  text-align:justify;
+  margin:12px 0 0;
+}
+.hero-tags{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+.tag{
+  padding:9px 13px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.12);
+  border-radius:999px;
+  font-weight:bold;
+  font-size:13px;
+  backdrop-filter:blur(6px);
+}
+.hero-brand{
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:28px;
+  padding:18px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 12px 30px rgba(0,0,0,.10);
+}
+.brand-logo{
+  width:100%;
+  max-width:360px;
+  display:block;
+  margin:0 auto 12px;
+  background:#fff;
+  padding:12px;
+  border-radius:22px;
+}
+.brand-meta{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.brand-meta div{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:16px;
+  padding:12px;
+}
+.brand-meta span{
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.06em;
+  color:#d7edf5;
+  text-transform:uppercase;
+}
+.brand-meta strong{
+  display:block;
+  margin-top:6px;
+  font-size:17px;
+  color:#fff;
+}
+.section{margin:24px 0}
+.card{
+  position:relative;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+.card:before{
+  content:"";
+  position:absolute;
+  left:0;top:0;right:0;
+  height:5px;
+  border-radius:24px 24px 0 0;
+  background:linear-gradient(90deg,var(--cyan),var(--navy),var(--red));
+}
+.card h2{margin:0;color:var(--navy-deep);font-size:28px}
+.sub{color:var(--muted);line-height:1.6;text-align:justify}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi,.manual-kpi{
+  padding:18px;
+  border-radius:20px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,#fff,var(--paper-soft));
+}
+.kpi span,.manual-kpi span{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.kpi strong,.manual-kpi strong{
+  display:block;
+  font-size:36px;
+  color:var(--navy-deep);
+  margin:8px 0;
+}
+.capacity{
+  background:linear-gradient(135deg,var(--red) 0%, #b51d43 35%, var(--navy-deep) 100%);
+  color:#fff;
+  border:none;
+}
+.capacity:before{background:linear-gradient(90deg,#fff,rgba(255,255,255,.5))}
+.capacity h2{color:#fff}
+.capacity .sub{color:#fce7ee}
+.capgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.capbox{
+  padding:16px;
+  border-radius:18px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+}
+.capbox strong{display:block;font-size:30px;margin:6px 0}
+.alert{
+  margin-top:16px;
+  padding:16px;
+  border-radius:16px;
+  background:#fff7fb;
+  color:#8a1739;
+  font-weight:bold;
+  line-height:1.6;
+  border-left:5px solid var(--red);
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-title{font-weight:bold;color:var(--navy-deep);margin-bottom:14px}
+.bar-row{margin:14px 0}
+.bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:10px}
+.track{height:18px;background:#e6edf2;border-radius:999px;overflow:hidden}
+.bar{height:100%;border-radius:999px}
+.donut-wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.donut{
+  width:210px;height:210px;border-radius:50%;
+  background:conic-gradient(var(--navy-deep) 0 16.4%, var(--navy) 16.4% 64.7%, #85c6da 64.7% 81.6%, var(--cyan) 81.6% 88.9%, var(--red) 88.9% 100%);
+  position:relative;flex:0 0 auto
+}
+.donut:after{content:"3,137 h";position:absolute;inset:36px;background:white;border-radius:50%;display:grid;place-items:center;font-weight:bold;color:var(--navy-deep);font-size:24px}
+.legend{display:grid;gap:9px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}
+.dot{width:11px;height:11px;border-radius:50%}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.project{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(17,49,76,.05)}
+.ph{padding:16px 18px;color:#fff;display:flex;justify-content:space-between;gap:12px}
+.ph h3{margin:3px 0 0;font-size:23px}
+.badge{padding:6px 10px;border-radius:999px;background:#ffffffd9;color:#334155;font-size:12px;font-weight:bold;height:max-content}
+.pb{padding:18px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mini div{padding:10px;border-radius:13px;background:#f8fafc;border:1px solid #e6edf2;text-align:center}
+.mini strong{display:block;color:var(--navy-deep);font-size:20px}
+.mini span{font-size:11px;color:var(--muted)}
+.progress{height:12px;background:#e7eef4;border-radius:999px;overflow:hidden;margin:10px 0}
+.fill{height:100%;border-radius:999px}
+.note{margin-top:12px;padding:12px;background:#fff8fb;border-left:4px solid var(--red);border-radius:10px;color:#665d4f;text-align:justify;line-height:1.5}
+.module-chart{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end;height:180px;margin-top:18px}
+.module-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.module-bar{width:100%;border-radius:10px 10px 4px 4px;min-height:14px;background:#dce8ee}
+.module-bar.done{background:linear-gradient(180deg,var(--cyan),var(--navy))}
+.module-lbl{font-size:11px;margin-top:7px;color:var(--muted)}
+.line-chart{position:relative;height:250px;border-left:1px solid #cfdbe4;border-bottom:1px solid #cfdbe4;margin-top:20px;background:
+linear-gradient(to top, transparent 24%, #edf2f5 25%, transparent 26%),
+linear-gradient(to top, transparent 49%, #edf2f5 50%, transparent 51%),
+linear-gradient(to top, transparent 74%, #edf2f5 75%, transparent 76%)}
+.points{position:absolute;inset:0}
+.point{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--navy);transform:translate(-50%,50%)}
+.seg{position:absolute;height:3px;background:var(--navy);transform-origin:left center}
+.months{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:7px;font-size:10px;color:var(--muted);text-align:center}
+.footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
+.manual-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.split-donut{
+  width:210px;height:210px;border-radius:50%;
+  background:conic-gradient(#1f5b83 0 47.1%, #ef8354 47.1% 100%);
+  position:relative;flex:0 0 auto
+}
+.split-donut:after{content:"3,477 h";position:absolute;inset:36px;background:white;border-radius:50%;display:grid;place-items:center;font-weight:bold;color:var(--navy-deep);font-size:24px}
+.manual-table-wrap{overflow:auto;margin-top:16px}
+.manual-table{width:100%;border-collapse:collapse}
+.manual-table th,.manual-table td{padding:10px 11px;border-bottom:1px solid #e5edf3;text-align:left;vertical-align:top}
+.manual-table th{background:#f5f9fb;color:var(--navy-deep);font-size:11px;text-transform:uppercase}
+.manual-table tbody tr:nth-child(even){background:#fbfdfe}
+.training-divider{
+  margin:34px 0 24px;
+  padding:36px 0;
+  background:
+    linear-gradient(135deg, rgba(207,31,77,.15), rgba(207,31,77,0) 30%),
+    linear-gradient(120deg,var(--navy-deep),var(--navy));
+  color:#fff;
+  border-top:6px solid var(--cyan);
+  border-bottom:6px solid var(--red);
+}
+.training-divider span,.mpt-divider span,.admin-divider span{
+  display:inline-block;padding:6px 10px;border-radius:999px;
+  background:#ffffff1f;border:1px solid #ffffff33;
+  text-transform:uppercase;font-size:11px;font-weight:900;letter-spacing:.08em
+}
+.training-divider h2,.mpt-divider h2,.admin-divider h2{color:#fff;margin:10px 0 8px;font-size:31px}
+.training-divider p,.mpt-divider p,.admin-divider p{margin:0;color:#dceaf3;max-width:1000px;line-height:1.55;text-align:justify}
+.activity-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.activity-project-card{
+  border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;
+  box-shadow:0 12px 30px rgba(15,47,79,.07)
+}
+.activity-project-head{
+  border-top:7px solid;padding:18px 18px 14px;display:flex;justify-content:space-between;gap:14px;
+  background:linear-gradient(180deg,#fff,#f8fbfd)
+}
+.activity-project-head h3{margin:4px 0;color:var(--navy-deep);font-size:23px}
+.activity-project-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+.activity-eyebrow{text-transform:uppercase;font-size:10px;font-weight:900;letter-spacing:.08em;color:var(--muted)}
+.project-total{
+  text-align:right;
+  line-height:1.05;
+}
+.project-total span{
+  display:block;
+  margin-bottom:6px;
+  color:#6b7b88;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.activity-project-body{display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:center;padding:18px}
+.project-donut{
+  width:190px;height:190px;border-radius:50%;position:relative;margin:auto
+}
+.project-donut:after{
+  content:"";position:absolute;inset:36px;background:white;border-radius:50%;
+  box-shadow:inset 0 0 0 1px #eef2f5
+}
+.project-donut>div{
+  position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center
+}
+.project-donut strong{font-size:34px;color:var(--navy-deep)}
+.project-donut span{font-size:14px;color:var(--muted);font-weight:bold}
+.project-legend{display:grid;gap:7px}
+.project-legend .legend-item{
+  display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;
+  font-size:11px;color:#506070
+}
+.project-legend .legend-item strong{color:var(--navy-deep)}
+.activity-table-wrap{overflow:auto;border-top:1px solid #e8eef2}
+.activity-table{width:100%;border-collapse:collapse}
+.activity-table th,.activity-table td{padding:9px 11px;border-bottom:1px solid #edf1f4;text-align:left;font-size:11px}
+.activity-table th{background:#f7fafc;color:var(--navy-deep);text-transform:uppercase}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.hours-clarification{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  margin:14px 0 20px;
+  padding:14px 16px;
+  border-radius:15px;
+  background:#eef7fb;
+  border:1px solid #b9d9e8;
+  border-left:5px solid var(--navy);
+  color:#28465b;
+  line-height:1.5;
+}
+.hours-clarification strong{color:var(--navy-deep);white-space:nowrap}
+.mpt-divider{
+  margin:34px 0 24px;
+  padding:36px 0;
+  background:
+    linear-gradient(135deg, rgba(86,176,207,.12), rgba(86,176,207,0) 30%),
+    linear-gradient(120deg,#4c5d70,#295a83);
+  color:#fff;
+  border-top:6px solid var(--cyan);
+  border-bottom:6px solid var(--red);
+}
+.mpt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mpt-card{
+  border:1px solid #dbe6ee;
+  border-radius:20px;
+  padding:20px;
+  background:linear-gradient(180deg,#fff,#f7fbfd);
+  box-shadow:0 10px 28px rgba(76,29,149,.06);
+}
+.mpt-card h3{margin:0 0 8px;color:var(--navy-deep);font-size:20px}
+.mpt-card p{margin:0;color:var(--muted);line-height:1.5;text-align:justify}
+.mpt-hours{
+  display:inline-block;
+  margin-top:14px;
+  padding:8px 11px;
+  border-radius:12px;
+  background:#eaf4f8;
+  color:var(--navy);
+  font-weight:900;
+}
+.admin-divider{
+  margin:34px 0 24px;
+  padding:36px 0;
+  background:
+    linear-gradient(135deg, rgba(207,31,77,.12), rgba(207,31,77,0) 30%),
+    linear-gradient(120deg,var(--slate),#7b8792);
+  color:#fff;
+  border-top:6px solid var(--red);
+  border-bottom:6px solid var(--cyan);
+}
+.admin-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.admin-card{
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px;
+  background:linear-gradient(180deg,#fff,#f8fafc);
+  box-shadow:0 10px 28px rgba(15,47,79,.06);
+}
+.admin-card-head{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:flex-start;
+}
+.admin-card h3{
+  margin:0 0 8px;
+  color:var(--navy-deep);
+  font-size:19px;
+}
+.admin-card p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.5;
+  text-align:justify;
+  font-size:13px;
+}
+.admin-hours{
+  flex:0 0 auto;
+  padding:8px 10px;
+  border-radius:12px;
+  background:#e2e8f0;
+  color:#475569;
+  font-size:12px;
+  font-weight:900;
+}
+.admin-note{
+  margin-top:18px;
+  padding:15px 17px;
+  border-radius:15px;
+  background:#fff7ed;
+  border-left:5px solid var(--red);
+  color:#7c2d12;
+  line-height:1.55;
+}
+.admin-consolidated{
+  background:conic-gradient(
+    #1f5b83 0 37.38%,
+    #ef8354 37.38% 88.35%,
+    #8b5cf6 88.35% 88.81%,
+    #475569 88.81% 100%
+  );
+}
+.admin-consolidated:after{content:"4,376.2 h";}
+@media(max-width:1100px){
+  .hero-grid{grid-template-columns:1fr}
+}
+@media(max-width:1000px){
+  .kpis,.capgrid,.mini,.manual-kpis,.brand-meta{grid-template-columns:repeat(2,1fr)}
+  .grid2,.projects,.activity-project-grid{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+  .mpt-grid,.admin-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .activity-project-body{grid-template-columns:1fr}
+  .activity-project-head{flex-direction:column}
+  .hours-clarification{flex-direction:column}
+}
+@media(max-width:620px){
+  .kpis,.capgrid,.mini,.manual-kpis,.brand-meta{grid-template-columns:1fr}
+  .hero h1{font-size:31px}
+  .module-chart{gap:4px}
+  .card{padding:18px}
+}
+
+.real-hours-pending{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:999px;
+  background:#eef2f6;
+  color:#64748b;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+
+.promotion-critical{
+  background:linear-gradient(135deg,rgba(207,31,77,.10),rgba(86,176,207,.08)),#ffffff;
+  border:2px solid #cf1f4d;
+}
+.promotion-critical:before{background:linear-gradient(90deg,#cf1f4d,#295a83,#56b0cf);}
+.promotion-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px;}
+.promotion-panel{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(180deg,#fff,#f8fafb);}
+.promotion-panel h3{margin:0 0 10px;color:var(--navy-deep);font-size:20px;}
+.promotion-list{display:grid;gap:10px;margin:0;padding:0;list-style:none;}
+.promotion-list li{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;line-height:1.5;color:#425466;}
+.promotion-list li:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);margin-top:6px;}
+.level-compare{display:grid;gap:10px;}
+.level-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.level-box{padding:14px;border-radius:15px;border:1px solid var(--line);}
+.level-box.analyst{background:#f8fafc;}
+.level-box.specialist{background:#eef7fb;border-color:#b7d8e7;}
+.level-box span{display:block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+.level-box strong{display:block;margin-top:6px;color:var(--navy-deep);font-size:18px;}
+.promotion-callout{margin-top:18px;padding:24px 24px 22px;border-radius:20px;background:linear-gradient(135deg,#cf1f4d,#a51a3e);color:#fff;line-height:1.55;box-shadow:0 14px 34px rgba(165,26,62,.20);} .promotion-callout h3{margin:0 0 12px;font-size:28px;line-height:1.15;color:#fff;} .promotion-callout p{margin:0 0 10px;color:rgba(255,255,255,.96);} .promotion-callout .highlight{display:block;font-size:20px;font-weight:800;line-height:1.25;margin:4px 0 10px;} .promotion-callout ul{margin:12px 0 0;padding-left:20px;} .promotion-callout li{margin:8px 0;color:rgba(255,255,255,.98);} 
+.promotion-callout strong{font-weight:800;}
+@media(max-width:900px){.promotion-grid,.level-row{grid-template-columns:1fr;}}
+
+
+/* Alineación justificada para textos descriptivos y ejecutivos */
+p,
+.sub,
+.hero-copy p,
+.training-divider p,
+.mpt-divider p,
+.admin-divider p,
+.promotion-panel p,
+.promotion-callout,
+.admin-note,
+.note,
+.hours-clarification span,
+.activity-project-head p,
+.mpt-card p,
+.admin-card p,
+.level-box p,
+.promotion-list li{
+  text-align:justify;
+  text-justify:inter-word;
+  hyphens:auto;
+}
+
+
+/* Corrección de legibilidad: evita letras cortadas en textos justificados */
+p,
+.sub,
+.hero-copy p,
+.training-divider p,
+.mpt-divider p,
+.admin-divider p,
+.promotion-panel p,
+.promotion-callout,
+.admin-note,
+.note,
+.hours-clarification span,
+.activity-project-head p,
+.mpt-card p,
+.admin-card p,
+.level-box p,
+.promotion-list li{
+  hyphens:none !important;
+  -webkit-hyphens:none !important;
+  -ms-hyphens:none !important;
+  overflow-wrap:break-word;
+  word-break:normal;
+  line-height:1.65;
+}
+
+.promotion-list li,
+.level-box p,
+.activity-project-head p,
+.admin-card p,
+.mpt-card p{
+  text-align:left;
+}
+
+.card,
+.promotion-panel,
+.level-box,
+.admin-card,
+.mpt-card,
+.activity-project-card,
+.hours-clarification,
+.promotion-callout,
+.admin-note{
+  overflow:visible;
+}
+
+table{
+  table-layout:auto;
+}
+
+th,td{
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+
+
+/* Corrección definitiva para listas ejecutivas con texto después de <strong> */
+.promotion-list li{
+  display:block !important;
+  position:relative;
+  padding-left:22px;
+  text-align:left !important;
+  line-height:1.6;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+  white-space:normal;
+}
+
+.promotion-list li:before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.62em;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--red);
+}
+
+.promotion-list li strong{
+  display:inline;
+  white-space:normal;
+}
+
+.promotion-panel,
+.promotion-grid,
+.promotion-list{
+  min-width:0;
+}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/><style>
+:root{--navy:#0b597b;--navy-dark:#103f55;--navy-deep:#082e42;--cyan:#25b8cf;--cyan-soft:#e5f7fa;--red:#d91d53;--text:#163447;--muted:#607584;--bg:#eef3f6;--line:#dbe5ea;--paper-soft:#f6f9fa;--shadow:0 3px 14px #082e4209}
+html{scroll-padding-top:125px}body{font-family:'Montserrat',Arial,sans-serif!important;background:#edf2f5;font-size:14px;line-height:1.65}button,input,select,table{font-family:inherit} .container{width:min(1480px,94%)}
+.new-top{background:#fff;border-bottom:1px solid var(--line);position:relative}.top-inner{width:min(1480px,94%);margin:auto;display:flex;gap:26px;align-items:center;padding:16px 0}.identity{display:flex;align-items:center;gap:14px;color:var(--navy-deep);text-decoration:none;margin-right:auto}.identity img{width:62px;height:62px;object-fit:contain}.identity b{font-size:19px;letter-spacing:.05em;display:block}.identity small,.clock-panel small{display:block;font-size:10px;font-weight:700;letter-spacing:.075em;color:var(--muted)}.clock-panel{display:flex;align-items:center;gap:10px;padding:0 20px;border-left:1px solid var(--line)}.live-dot{width:9px;height:9px;background:#219e80;border-radius:50%;box-shadow:0 0 0 4px #219e8019}.clock-panel time{display:block;font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}.clock-panel #cdmx-date{font-size:11px;color:var(--muted)}.print-btn{border:1px solid var(--navy);color:var(--navy);background:white;padding:10px 15px;border-radius:8px;font-weight:700;cursor:pointer}.print-btn:hover{background:var(--cyan-soft)}
+.new-nav{display:flex;gap:5px;padding:10px max(3%,calc((100% - 1480px)/2));background:var(--navy-deep);position:sticky;top:0;z-index:20;overflow-x:auto}.new-nav a{color:#e4f4f8;text-decoration:none;white-space:nowrap;padding:8px 13px;font-size:12px;font-weight:600;border-radius:5px}.new-nav a:hover,.new-nav a:focus{background:#ffffff22;color:white}
+.hero{background:#fff!important;color:var(--navy-deep);padding:44px 0 38px;box-shadow:none;border-bottom:1px solid var(--line);border-top:5px solid var(--cyan)}.hero:before{display:none}.hero-grid{grid-template-columns:1.65fr 1fr;gap:38px}.hero-copy h1{font-size:clamp(27px,3.2vw,48px);font-weight:800;line-height:1.13;max-width:780px}.hero-copy p{color:var(--muted);text-align:left!important;font-size:14px}.hero-tags{gap:8px}.tag{color:var(--navy);background:#eaf5f8;border:0;border-radius:5px;font-size:11px;padding:7px 10px}.hero-brand{background:var(--navy-deep);border:0;border-radius:12px;padding:15px;box-shadow:none}.brand-meta{gap:9px}.brand-meta div{border-radius:7px;padding:16px;background:#ffffff0d;border:1px solid #ffffff24}.brand-meta strong{font-size:22px}.brand-meta span{font-size:10px}
+.section{margin:24px 0}.card{border-radius:12px;box-shadow:var(--shadow);padding:26px;border:1px solid var(--line)}.card:before{height:0}.card h2{font-size:clamp(20px,2vw,27px);letter-spacing:-.025em;font-weight:800}.sub{font-size:13px;text-align:left!important}.kpi,.manual-kpi{background:#f5f9fb;border-radius:8px;border:0;border-left:4px solid var(--cyan);padding:20px}.kpi:nth-child(4n),.manual-kpi:nth-child(4n){border-left-color:var(--red)}.kpi strong,.manual-kpi strong{font-size:clamp(24px,2.4vw,38px);letter-spacing:-.04em;font-weight:800}.kpi span,.manual-kpi span{font-size:10px}.capacity{background:var(--navy-deep)!important;border:0}.capacity .sub{color:#d8e8ef!important}.capbox{border-radius:8px;background:#ffffff0d}.alert,.note{border-radius:5px}.project,.activity-project-card{border-radius:10px;box-shadow:none}.mini div{border-radius:5px}.track,.progress{background:#e4edf1;border-radius:4px}.bar,.fill{border-radius:4px}.training-divider,.mpt-divider,.admin-divider{background:var(--navy-deep)!important;border:0;border-left:7px solid var(--cyan);padding:27px 28px;border-radius:8px;margin:35px 0 20px}.training-divider h2,.mpt-divider h2,.admin-divider h2{font-size:25px}.training-divider p,.mpt-divider p,.admin-divider p{text-align:left!important}.manual-table th{background:var(--navy-deep);color:white;font-size:10px}.manual-table td{font-size:12px}.manual-table tbody tr:nth-child(even){background:#f2f7f9}.footer{padding:26px 0;font-size:11px}.promotion-list li{line-height:1.7!important}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.top-inner{flex-wrap:wrap;gap:12px}.clock-panel{border:0;padding:0}.print-btn{margin-left:auto}.new-nav{padding:8px 3%}.kpis,.manual-kpis,.capgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:18px}}
+@media(max-width:540px){.identity{width:100%}.identity img{width:48px;height:48px}.identity b{font-size:16px}.clock-panel time{font-size:21px}.hero{padding:25px 0}.card{padding:15px}.kpi,.manual-kpi{padding:12px}.grid2,.projects,.activity-project-grid{grid-template-columns:1fr}.new-nav a{padding:7px 9px}.training-divider,.mpt-divider,.admin-divider{padding:18px}}
+@media print{.new-nav,.print-btn{display:none!important}.new-top{position:static}.card{box-shadow:none}.hero{padding:15px 0}.container{width:100%}body{background:white}.clock-panel{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><style id="interactive-charts">
+.chart-motion{transition:transform .85s cubic-bezier(.2,.7,.2,1),opacity .65s ease,clip-path .85s ease;}
+.bar.chart-motion{transform-origin:left center}.module-bar.chart-motion{transform-origin:center bottom}
+.bar.chart-motion.awaiting{transform:scaleX(0)}.module-bar.chart-motion.awaiting{transform:scaleY(0)}
+.donut.chart-motion.awaiting,.split-donut.chart-motion.awaiting,.project-donut.chart-motion.awaiting{opacity:0;transform:scale(.72) rotate(-35deg)}
+.chart-interactive{cursor:pointer;outline-offset:5px;transition:filter .2s,box-shadow .2s}.chart-interactive:hover,.chart-interactive:focus-visible{filter:brightness(1.05);outline:2px solid #28b9d2}.chart-interactive.active-chart{outline:2px solid #0b597b;box-shadow:0 0 0 4px #28b9d233}
+.legend-item.chart-interactive{border-radius:7px;padding:5px}.chart-tip{position:fixed;z-index:99999;max-width:min(320px,calc(100vw - 24px));padding:11px 15px;background:#073047;color:#fff;border-radius:10px;box-shadow:0 8px 24px #001b3333;font:500 13px/1.5 Montserrat,Arial,sans-serif;pointer-events:none;white-space:pre-line}.chart-tip[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.chart-motion{transition:none!important;transform:none!important;opacity:1!important}}
+@media print{.chart-motion{transform:none!important;opacity:1!important}.chart-tip{display:none!important}.chart-interactive{outline:none!important;box-shadow:none!important}}
+</style>
+<style>
+.sar-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;color:#0b597b;font-size:12px}.sar-controls button,#sar-motion-toggle{border:1px solid #0b597b;border-radius:8px;padding:9px 14px;background:white;color:#0b597b;font:600 12px Montserrat,Arial,sans-serif;cursor:pointer}.sar-controls button:hover,#sar-motion-toggle:hover{background:#0b597b;color:white}.sar-motion-status{font-size:11px;color:#0b597b}.bar,.module-bar{transition:none!important}.bar{transform-origin:left center}.module-bar{transform-origin:center bottom}.sar-ring{transform-origin:center}.sar-controls button:focus-visible{outline:3px solid #28b9d2}.sar-motion-panel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 4%;background:#eaf5f8;color:#0b597b;font-size:12px}@media print{.sar-controls,.sar-motion-panel{display:none!important}}
+</style><style>
+.sar-data-ring{position:absolute;inset:0;border-radius:50%;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sar-data-ring circle{fill:none;stroke-width:17.14;stroke-linecap:butt}
+.donut,.split-donut,.project-donut{transform:none!important;opacity:1!important;animation:none!important}
+.sar-ring-ready{background:#e4edf1!important}
+.sar-ring-ready:after{z-index:1}
+.bar,.fill{transform-origin:left center}.module-bar{transform-origin:center bottom}
+@media print{.sar-data-ring{display:none}.sar-ring-ready{background:var(--sar-original)!important}}
+</style><style>.split-donut:after{content:"6,160 h"}.admin-consolidated:after{content:"7,160 h"}.manual-kpi strong{font-variant-numeric:tabular-nums}</style><style>.academic-detail{padding:14px 18px;background:#f1f6fa;color:#24445d;font-size:13px;line-height:1.65;border-bottom:1px solid #dae4ec}.activity-project-head h3{overflow-wrap:anywhere}</style><style>.critical-evidence{margin:22px 0;padding:20px;border:1px solid #e4e9f0;border-radius:18px;background:#f7f9fc}.critical-period{font-size:13px;font-weight:650;color:#536679;margin-bottom:14px}.critical-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.critical-metrics>div{background:white;border:1px solid #dce5ee;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}.critical-metrics span{font-size:13px;font-weight:650;color:#526479}.critical-metrics strong{font-size:clamp(22px,2.6vw,34px);color:#1f5b83;line-height:1.15}.critical-metrics small{font-size:12px;color:#526479}.critical-metrics .critical-over{border-color:#edb9c8}.critical-metrics .critical-over strong{color:#b91f45}.critical-comparison{padding:18px 0 0}.critical-comparison h3{font-size:17px;margin:0 0 14px}.critical-comparison p{font-size:13px;line-height:1.65;margin:16px 0 0;color:#526479}@media(max-width:900px){.critical-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.critical-metrics{grid-template-columns:1fr}}</style></head>
+<body><div style="padding:10px 20px;background:#fff4d8;color:#62450a;text-align:center;font-weight:700">BORRADOR PARA REVISIÓN · Actualización de capacitación · No publicado</div><header class="new-top"><div class="top-inner"><a class="identity" href="#inicio"><img alt="Formación SAR" src="data:image/png;base64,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"/><div><b>FORMACIÓN SAR</b><small>Centro de Formación SAR</small></div></a><div class="clock-panel"><span class="live-dot"></span><div><small>CIUDAD DE MÉXICO · HORA LOCAL</small><time id="cdmx-clock">--:--:--</time><span id="cdmx-date"></span></div></div><button class="print-btn" onclick="window.print()">Imprimir / PDF</button></div></header><nav aria-label="Secciones del dashboard" class="new-nav"><a href="#inicio">Inicio</a><a href="#resumen">Resumen</a><a href="#capacidad">Capacidad</a><a href="#perfil">Perfil y funciones</a><a href="#manuales">Manuales</a><a href="#capacitacion">Capacitación</a><a href="#mpt">MPT</a><a href="#administracion">Gestión interna</a><a href="#metodologia">Metodología</a></nav><div class="sar-motion-panel"></div>
+<header class="hero" id="inicio">
+<div class="container">
+<div class="hero-grid">
+<div class="hero-copy">
+<h1>Dashboard Ejecutivo del Área de Formación SAR</h1>
+<p>
+          Reporte integral de la carga de trabajo del área, con consolidado de formación o certificación en procesos operativos del SAR,
+          manuales operativos, MPT y actividades administrativas. El diseño utiliza la identidad visual de Formación SAR para ofrecer
+          una presentación ejecutiva, clara y alineada con la imagen del área.
+        </p>
+<div class="hero-tags">
+<span class="tag">Periodo: 1 de enero al 15 de diciembre de 2026 · consolidado parcial</span>
+<span class="tag">108 registros de participantes</span>
+<span class="tag">7,160 horas consolidadas</span>
+<span class="tag">Capacidad teórica del equipo: 5,976 h</span>
+</div>
+</div>
+<div class="hero-brand">
+<div class="brand-meta">
+<div>
+<span>Utilización parcial</span>
+<strong>119.8%</strong>
+</div>
+<div>
+<span>Sobrecarga estimada</span>
+<strong>1,184 h</strong>
+</div>
+<div>
+<span>Líneas de trabajo</span>
+<strong>4</strong>
+</div>
+<div>
+<span>Estado</span>
+<strong>Corte parcial</strong>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="container">
+<section class="section card" id="resumen">
+<h2>Resumen ejecutivo</h2><a href="#capacitacion" style="display:inline-block;margin:12px 0;color:#087e96;font-weight:700">Ir directamente a capacitación y certificación</a>
+<p class="sub">Periodo de análisis: <strong>1 de enero al 15 de diciembre de 2026</strong>. Datos disponibles al 10 de diciembre; el cierre previsto aún no se ha cumplido. La información integra la carga documentada del periodo en un solo consolidado ejecutivo. La cobertura aún no es completa: faltan registros de distintas fechas y líneas de trabajo, los módulos II y III de PROCESAR y registros de gerencia. <a href="#manuales">Ver consolidado de manuales</a>.</p>
+<div class="hours-clarification" style="margin-top:16px;">
+<strong>Equipo considerado:</strong>
+<span>La distribución de actividades y el cálculo de capacidad instalada consideran a 3 personas: 2 analistas y 1 gerente. Sin embargo, aún falta incorporar de manera completa las horas y actividades desarrolladas por la gerencia, por lo que la carga consolidada y el porcentaje de utilización podrían incrementarse.</span>
+</div>
+<div class="kpis">
+<div class="kpi"><span>Horas consolidadas</span><strong>7,160 h</strong><small>Capacitación + manuales + MPT + administración</small></div>
+<div class="kpi"><span>Capacitación</span><strong>3,137 h</strong><small>108 registros de participantes</small></div>
+<div class="kpi"><span>Manuales</span><strong>3,023 h</strong><small>40 registros documentales + sesiones de acompañamiento</small></div>
+<div class="kpi"><span>MPT y administración</span><strong>1,000 h</strong><small>20 h de MPT + 980 h administrativas</small></div>
+</div>
+</section>
+<section class="section card capacity" id="capacidad">
+<h2>Capacidad instalada — indicador crítico</h2>
+<p class="sub">Periodo teórico: 1 de enero al 15 de diciembre de 2026. Equipo de 3 personas (2 analistas y 1 gerente), 249 días de lunes a viernes × 8 horas por persona; sin descontar festivos, vacaciones ni ausencias, siguiendo el criterio del corte original. La carga conocida es parcial.</p>
+<div class="capgrid">
+<div class="capbox">
+<span>Capacidad disponible</span>
+<strong>5,976 h</strong>
+<small>249 días × 8 h × 3 personas</small>
+</div>
+<div class="capbox">
+<span>Carga consolidada</span>
+<strong>7,160 h</strong>
+<small>Incluye todas las líneas cuantificadas</small>
+</div>
+<div class="capbox">
+<span>Utilización</span>
+<strong>119.8%</strong>
+<small>Utilización parcial documentada</small>
+</div>
+<div class="capbox">
+<span>Sobrecarga estimada</span>
+<strong>1,184 h</strong>
+<small>Equivale a 148 jornadas-persona</small>
+</div>
+</div>
+<div class="alert"><strong>Periodo del 1 de enero al 15 de diciembre de 2026:</strong> utilización parcial del 119.8% respecto de la capacidad teórica del periodo completo. La carga estimada supera la capacidad teórica en 1,184 h; quedan actividades por cuantificar y días futuros al corte de información.</div>
+</section>
+<section class="section card promotion-critical" id="perfil">
+<h2>Indicador crítico para Dirección: el puesto formal no corresponde con las funciones realmente desempeñadas</h2>
+<p class="sub">
+    Capital Humano actualizó el perfil de <strong>Analista de Formación SAR</strong>; sin embargo, la descripción vigente mantiene
+    un enfoque de apoyo, colaboración y seguimiento. La evidencia operativa del periodo muestra que el equipo ejecuta funciones
+    de mayor complejidad, autonomía e impacto, propias de un nivel de <strong>Especialista de Formación SAR</strong>.
+  </p>
+<div class="hours-clarification" style="margin-top:16px;">
+<strong>Mensaje para Dirección:</strong>
+<span>
+      El argumento no se basa únicamente en una percepción de carga de trabajo. La propia data evidencia una brecha entre el nivel
+      formal del puesto y el nivel real de responsabilidad, especialización y resultados.
+    </span>
+</div>
+<div aria-label="Indicadores cuantitativos para Dirección" class="critical-evidence">
+<div class="critical-period">Periodo de análisis: 1 de enero al 15 de diciembre de 2026 · carga estimada</div>
+<div class="critical-metrics">
+<div><span>Carga operativa acumulada</span><strong>7,160 h</strong><small>Incluye capacitación y carga administrativa ampliada</small></div>
+<div><span>Capacidad instalada teórica</span><strong>5,976 h</strong><small>3 colaboradores · 249 días</small></div>
+<div class="critical-over"><span>Utilización estimada</span><strong>119.8%</strong><small>19.8% por encima de la capacidad</small></div>
+<div class="critical-over"><span>Sobrecarga estimada</span><strong>1,184 h</strong><small>148 jornadas-persona · 29.6 semanas-persona</small></div>
+</div>
+<div class="critical-comparison"><h3>Capacidad instalada frente a carga operativa</h3><div class="bar-row"><div class="bar-label"><span>Capacidad instalada (100%)</span><strong>5,976 h</strong></div><div class="track"><div class="bar" style="width:83.464%;background:#1f5b83"></div></div></div><div class="bar-row"><div class="bar-label"><span>Carga operativa (119.8%)</span><strong>7,160 h</strong></div><div class="track"><div class="bar" style="width:100%;background:linear-gradient(90deg,#1f5b83 0%,#1f5b83 83.464%,#cf1f4d 83.464%,#cf1f4d 100%)"></div></div></div><p>La carga estimada excede la capacidad teórica en 1,184 horas. Este indicador, junto con la autonomía, complejidad técnica y responsabilidad de las funciones, sustenta la solicitud de revisión formal del puesto. Las horas estimadas requieren validación; la carga del equipo no equivale a la carga individual.</p></div></div><div class="promotion-grid">
+<div class="promotion-panel">
+<h3>1. Evidencia cuantitativa de la responsabilidad actual</h3>
+<ul class="promotion-list">
+<li><strong>7,160 horas consolidadas</strong> entre formación, manuales, MPT y actividades administrativas.</li>
+<li><strong>3,137 horas</strong> en programas de formación o certificación.</li>
+<li><strong>3,023 horas</strong> en la línea de manuales: 2,288 h de proyectos y 735 h de sesiones de acompañamiento. El consolidado considera 40 registros documentales, que no necesariamente corresponden a 40 proyectos únicos.</li>
+<li><strong>20 horas</strong> en 2 Manuales de Procedimientos Transaccionales.</li>
+<li><strong>980 horas</strong> en actividades administrativas, seguimiento, indicadores, publicaciones y atención.</li>
+<li><strong>108 registros de participantes</strong> atendidos en proyectos de formación.</li>
+<li><strong>5 clientes de capacitación</strong> gestionados de manera simultánea.</li>
+<li><strong>7 administradoras del corte base</strong> y registros adicionales genéricos y PEIS, cuya equivalencia está pendiente de validar.</li>
+<li><strong>119.8% de utilización parcial</strong> para el periodo del 1 de enero al 15 de diciembre, frente a 5,976 h de capacidad teórica.</li>
+<li>La carga consolidada continúa siendo parcial; quedan actividades por cuantificar antes del cierre.</li>
+<li><strong>1,184 h de sobrecarga estimada</strong>, equivalentes a 148 jornadas-persona o 29.6 semanas-persona.</li></ul>
+</div>
+<div class="promotion-panel">
+<h3>2. Qué exige el perfil formal y qué se realiza realmente</h3>
+<div class="level-compare">
+<div class="level-row">
+<div class="level-box analyst">
+<span>Perfil formal de Analista</span>
+<strong>Apoya y da seguimiento</strong>
+<p>
+              Coadyuva en la planeación, organiza logística, diseña materiales, administra cursos, concentra información
+              y colabora en la actualización de manuales y MPT.
+            </p>
+</div>
+<div class="level-box specialist">
+<span>Función real observada</span>
+<strong>Coordina y responde por resultados</strong>
+<p>
+              Planea, configura, ejecuta, monitorea, corrige incidencias, entrega resultados, atiende clientes,
+              valida documentación y genera información para la toma de decisiones.
+            </p>
+</div>
+</div>
+<div class="level-box specialist">
+<span>Brecha central</span>
+<strong>El puesto conserva el nombre de Analista, pero opera con alcance de Especialista</strong>
+<p>
+            La diferencia está en la autonomía, complejidad técnica, responsabilidad integral, impacto transversal y
+            exposición directa con clientes internos y externos.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<div class="promotion-grid" style="margin-top:18px;">
+<div class="promotion-panel">
+<h3>3. Funciones que ya corresponden a un nivel especialista</h3>
+<ul class="promotion-list">
+<li>Gestión integral del ciclo de formación: planeación, configuración, ejecución, evaluación y cierre.</li>
+<li>Atención simultánea de clientes, participantes, administradoras y áreas internas.</li>
+<li>Resolución de incidencias, reaperturas, accesos, seguimiento y continuidad operativa.</li>
+<li>Diseño y actualización de contenidos, materiales, evaluaciones, cronogramas y módulos completos.</li>
+<li>Elaboración y validación de manuales operativos y MPT con impacto en procesos y cumplimiento.</li>
+<li>Construcción de dashboards, indicadores, notas directivas y análisis de capacidad instalada.</li>
+<li>Coordinación con Capital Humano, Comunicación Interna, áreas operativas y clientes externos.</li>
+<li>Responsabilidad sobre entregables, tiempos, calidad documental y percepción del cliente.</li>
+</ul>
+</div>
+<div class="promotion-panel">
+<h3>4. Por qué procede una revisión salarial</h3>
+<ul class="promotion-list">
+<li>El nivel salarial debe corresponder al valor, complejidad y responsabilidad real del puesto.</li>
+<li>La función actual excede el alcance operativo esperado para un Analista.</li>
+<li>Existe una contribución directa a clientes, cumplimiento, continuidad operativa y calidad del servicio.</li>
+<li>La especialización combina conocimiento SAR, diseño instruccional, plataformas, documentación y gestión.</li>
+<li>La falta de alineación entre puesto y remuneración puede afectar retención, motivación y continuidad del conocimiento.</li>
+<li>El ajuste solicitado no se plantea como reconocimiento discrecional, sino como corrección de una desalineación funcional.</li>
+</ul>
+</div>
+</div>
+<div class="promotion-callout">
+<h3>Conclusión ejecutiva para Dirección</h3>
+<p>La evidencia disponible muestra que el puesto actualmente clasificado como <strong>Analista de Formación SAR</strong> desempeña actividades con un alcance operativo y técnico correspondiente a un nivel superior.</p>
+<span class="highlight">Las funciones observadas se alinean con un perfil de <strong>Especialista de Formación SAR</strong>.</span>
+<ul>
+<li>La actualización elaborada por Capital Humano no refleja con suficiencia el alcance real de las actividades desarrolladas.</li>
+<li>Se recomienda realizar una <strong>revisión y valuación formal del puesto</strong>.</li>
+<li>Como consecuencia, se sugiere la <strong>actualización del nivel y del ajuste salarial correspondiente</strong>, conforme al tabulador interno aplicable al nivel de Especialista.</li>
+</ul>
+</div>
+<div class="admin-note" style="margin-top:18px;"><strong>Alcance de la evidencia:</strong> periodo de análisis del 1 de enero al 15 de diciembre de 2026, con información disponible al 10 de diciembre. La información integra la carga documentada de formación, manuales, MPT y actividades administrativas para sustentar la revisión del alcance funcional. Aún faltan horas reales de manuales, actividades de gerencia y otras líneas del segundo semestre.</div>
+</section>
+<section class="section card" id="manuales">
+<h2>Manuales operativos</h2>
+<p class="sub">Periodo de análisis: 1 de enero al 15 de diciembre de 2026. Carga estimada disponible al 10 de diciembre. El consolidado integra <strong>40 registros documentales</strong> y <strong>3,023 horas</strong> de manuales operativos, incluyendo proyectos, seguimientos, validaciones, atención de comentarios y sesiones de acompañamiento. <strong>No representan 40 proyectos únicos confirmados.</strong></p>
+<div class="manual-kpis">
+<div class="manual-kpi"><span>Horas de manuales</span><strong>3,023 h</strong><small>42.2% de la carga consolidada</small></div>
+<div class="manual-kpi"><span>Registros documentales</span><strong>40</strong><small>Concentrados en un solo consolidado</small></div>
+<div class="manual-kpi"><span>Horas de proyectos</span><strong>2,288 h</strong><small>Concentradas en un solo consolidado</small></div>
+<div class="manual-kpi"><span>Horas de sesiones</span><strong>735 h</strong><small>Sesiones de acompañamiento integradas</small></div>
+</div>
+</section>
+<section class="section grid2">
+<div class="card">
+<h2>Carga consolidada por línea</h2>
+<p class="sub">Comparativo entre capacitación y manuales operativos (este gráfico no incluye MPT ni actividades administrativas).</p>
+<div class="donut-wrap" data-sar-chart="0">
+<div class="split-donut" style="background:conic-gradient(#1f5b83 0.000000% 50.925325%,#ef8354 50.925325% 100.000000%);"></div>
+<div class="legend">
+<div class="legend-item"><span class="dot" style="background:#1f5b83"></span>Capacitación — 3,137 h (50.9% de estas dos líneas)</div>
+<div class="legend-item"><span class="dot" style="background:#ef8354"></span>Manuales — 3,023 h (49.1% de estas dos líneas)</div>
+</div>
+</div>
+</div>
+<div class="card" data-sar-chart="1">
+<h2>Horas de manuales por administradora</h2>
+<p class="sub">Distribución de las 2,288 h estimadas de proyectos (excluye sesiones y registros sin estimación).</p>
+<div class="bar-row"><div class="bar-label"><span>PENSIONISSSTE</span><strong>672 h</strong></div><div class="track"><div class="bar" style="width:100.000%;background:#ef8354"></div></div></div><div class="bar-row"><div class="bar-label"><span>PRINCIPAL</span><strong>604 h</strong></div><div class="track"><div class="bar" style="width:89.881%;background:#ef8354"></div></div></div><div class="bar-row"><div class="bar-label"><span>SURA</span><strong>264 h</strong></div><div class="track"><div class="bar" style="width:39.286%;background:#ef8354"></div></div></div><div class="bar-row"><div class="bar-label"><span>COPPEL</span><strong>248 h</strong></div><div class="track"><div class="bar" style="width:36.905%;background:#ef8354"></div></div></div><div class="bar-row"><div class="bar-label"><span>PROFUTURO</span><strong>234 h</strong></div><div class="track"><div class="bar" style="width:34.821%;background:#ef8354"></div></div></div><div class="bar-row"><div class="bar-label"><span>XXI-BANORTE</span><strong>210 h</strong></div><div class="track"><div class="bar" style="width:31.250%;background:#ef8354"></div></div></div><div class="bar-row"><div class="bar-label"><span>BANAMEX</span><strong>48 h</strong></div><div class="track"><div class="bar" style="width:7.143%;background:#ef8354"></div></div></div><div class="bar-row"><div class="bar-label"><span>GENÉRICO</span><strong>8 h</strong></div><div class="track"><div class="bar" style="width:1.190%;background:#ef8354"></div></div></div><p class="sub">PEIS y otros registros pendientes de estimación no agregan horas a esta gráfica.</p></div>
+</section>
+<section class="section card" data-sar-chart="2">
+<h2>Manuales con mayor carga</h2>
+<p class="sub">Diez proyectos con mayor cantidad de horas trabajadas.</p>
+<div class="bar-row"><div class="bar-label"><span>SAR 92 y SAR ISSSTE Plataforma PENSIONISSSTE, Azteca, Coppel</span><strong>288 h</strong></div>
+<div class="track"><div class="bar" style="width:100.0%;background:#6c5ce7"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Plataforma Desempleo y Matrimonio (Retiro Parcial) I</span><strong>144 h</strong></div>
+<div class="track"><div class="bar" style="width:50.0%;background:#6c5ce7"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Plataforma Desempleo y Matrimonio (Retiro Parcial) II</span><strong>144 h</strong></div>
+<div class="track"><div class="bar" style="width:50.0%;background:#6c5ce7"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Modificación de Datos</span><strong>120 h</strong></div>
+<div class="track"><div class="bar" style="width:41.7%;background:#6c5ce7"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Mesa de Aclaraciones</span><strong>96 h</strong></div>
+<div class="track"><div class="bar" style="width:33.3%;background:#6c5ce7"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Retiros Parciales Matrimonio IMSS</span><strong>96 h</strong></div>
+<div class="track"><div class="bar" style="width:33.3%;background:#6c5ce7"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Retiros Parciales Desempleo IMSS</span><strong>96 h</strong></div>
+<div class="track"><div class="bar" style="width:33.3%;background:#6c5ce7"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Comparador Documentos e Imágenes: Expediente IDE, BIOM I</span><strong>77 h</strong></div>
+<div class="track"><div class="bar" style="width:26.7%;background:#6c5ce7"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Comparador Documentos e Imágenes: Expediente IDE, BIOM II</span><strong>77 h</strong></div>
+<div class="track"><div class="bar" style="width:26.7%;background:#6c5ce7"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Retiros Parciales Desempleo y Matrimonio Plataforma</span><strong>72 h</strong></div>
+<div class="track"><div class="bar" style="width:25.0%;background:#6c5ce7"></div></div></div>
+</section>
+<section class="section card">
+<h2>Sesiones de seguimiento vinculadas con manuales operativos</h2>
+<p class="sub">
+    La agenda semanal de Teams evidencia reuniones recurrentes relacionadas con pre-kickoffs, revisiones de avances, presentación de historias de usuario, validaciones y sesiones breves para brindar contexto sobre el avance de los manuales operativos. Este componente ya se encuentra <strong>incluido dentro del consolidado de manuales</strong> y no representa horas adicionales fuera del total. También contempla sesiones programadas para proyectos próximos.</p>
+<div class="manual-kpis">
+<div class="manual-kpi"><span>Promedio semanal</span><strong>15 h</strong><small>Semana representativa ampliada</small></div>
+<div class="manual-kpi"><span>Periodo estimado</span><strong>49 sem</strong><small>Periodo general: 1 de enero al 15 de diciembre de 2026; estimación disponible al día 10</small></div>
+<div class="manual-kpi"><span>Horas estimadas</span><strong>735 h</strong><small>15 h × 49 semanas</small></div>
+<div class="manual-kpi"><span>Clasificación</span><strong>Incluidas en manuales</strong><small>Parte del acompañamiento operativo</small></div>
+</div>
+<div class="hours-clarification" style="margin-top:16px;">
+<strong>Criterio de estimación:</strong>
+<span>
+      Las 735 horas se calculan a partir de una semana representativa ampliada de 15 horas de sesiones a lo largo de 49 semanas, con información estimada al 10 de diciembre, dentro del periodo general del 1 de enero al 15 de diciembre de 2026. Las sesiones restantes del cierre aún no se cuantifican. Incluyen pre-kickoffs, reuniones de seguimiento, revisiones, acompañamiento operativo y sesiones programadas para proyectos próximos. Estas horas ya están integradas dentro del consolidado de manuales y pueden ajustarse cuando se cuente con el registro real por sesión.
+    </span>
+</div>
+</section>
+<section class="section card">
+<h2>Detalle de manuales</h2>
+<p class="sub">Relación de proyectos y registros integrados al consolidado general de manuales operativos. Esta tabla muestra los proyectos con estimaciones previamente documentadas.</p>
+<div class="manual-table-wrap">
+<table class="manual-table">
+<thead><tr><th>No.</th><th>ID</th><th>Cliente</th><th>Administradora</th><th>Horas estimadas por proyecto</th><th>Horas reales trabajadas</th></tr></thead>
+<tbody><tr><td>1</td><td>170</td><td>SAR 92 y SAR ISSSTE Plataforma PENSIONISSSTE, Azteca, Coppel</td><td>PENSIONISSSTE</td><td><strong>288 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>2</td><td>265</td><td>Comparador Documentos e Imágenes: Expediente IDE, BIOM I</td><td>PROFUTURO</td><td><strong>77 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>3</td><td>340</td><td>Comparador de Registro Móvil para Registro por URL</td><td>PROFUTURO</td><td><strong>24 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>4</td><td>281</td><td>Mesa de Aclaraciones</td><td>PRINCIPAL</td><td><strong>96 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>5</td><td>281</td><td>Historial de Trámites</td><td>PRINCIPAL</td><td><strong>24 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>6</td><td>265</td><td>Comparador Documentos e Imágenes: Expediente IDE, BIOM II</td><td>PROFUTURO</td><td><strong>77 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>7</td><td>314</td><td>Consulta Expediente Único AcceSAR Rol Operativo Fase III</td><td>BANAMEX</td><td><strong>48 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>8</td><td>233</td><td>Modificación de Datos</td><td>SURA</td><td><strong>120 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>9</td><td>221</td><td>Actualización de imágenes del Expediente Autosevicio</td><td>PROFUTURO</td><td><strong>56 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>10</td><td>281</td><td>Rol Operativo Fase III</td><td>PRINCIPAL</td><td><strong>28 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>11</td><td>333</td><td>Autentificación INE</td><td>XXI-BANORTE</td><td><strong>48 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>12</td><td>378</td><td>Contactless XXI Banorte Fase 2</td><td>XXI-BANORTE</td><td><strong>48 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>13</td><td>313</td><td>Consulta Expediente Único AcceSAR Rol Operativo Fase III</td><td>COPPEL</td><td><strong>48 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>14</td><td>361</td><td>Comparador Retiros Parciales APP</td><td>PRINCIPAL</td><td><strong>24 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>15</td><td>355</td><td>Comparadores Registro y Autovinculación Móvil</td><td>PRINCIPAL</td><td><strong>48 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>16</td><td>166</td><td>Plataforma Desempleo y Matrimonio (Retiro Parcial) I</td><td>PENSIONISSSTE</td><td><strong>144 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>17</td><td>166</td><td>Plataforma Desempleo y Matrimonio (Retiro Parcial) II</td><td>PENSIONISSSTE</td><td><strong>144 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>18</td><td>304</td><td>Cambio en Digitalizador XXI Banorte</td><td>XXI-BANORTE</td><td><strong>48 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>19</td><td>166</td><td>Retiros Parciales Desempleo y Matrimonio Plataforma</td><td>PENSIONISSSTE</td><td><strong>72 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>20</td><td>431</td><td>Comparador Permanencia Autoservicio</td><td>XXI-BANORTE</td><td><strong>24 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>21</td><td>166</td><td>Décimo Transitorio</td><td>PENSIONISSSTE</td><td><strong>24 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>22</td><td>437</td><td>Comparador Registro Presencial</td><td>PRINCIPAL</td><td><strong>24 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>23</td><td>279</td><td>Retiros Parciales Matrimonio IMSS</td><td>PRINCIPAL</td><td><strong>96 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>24</td><td>279</td><td>Retiros Parciales Desempleo IMSS</td><td>PRINCIPAL</td><td><strong>96 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>25</td><td>416</td><td>Activación de Usuarios Tableta</td><td>COPPEL</td><td><strong>72 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>26</td><td>428</td><td>Comparador de Conformación de Expediente de Identificación</td><td>XXI-BANORTE</td><td><strong>42 h</strong></td><td><span class="real-hours-pending">Pendiente</span></td></tr></tbody>
+<tfoot><tr><th colspan="4">Total proyectos documentales</th><th>1,840 h</th><th>Pendiente de consolidar</th></tr></tfoot>
+</table>
+<div class="hours-clarification" style="margin-top:16px;">
+<strong>Nota:</strong>
+<span>El consolidado de manuales suma 3,023 h: 2,288 h estimadas de proyectos y 735 h de sesiones. Las horas reales todavía siguen pendientes de validación.</span>
+</div>
+</div>
+</section>
+<section class="section card"><h2>Horas estimadas por administradora · detalle complementario</h2><p class="sub">Distribución referencial de las 448 horas identificadas en registros complementarios ya incorporados al consolidado general. PEIS y XXI Banorte cuentan con registros sin estimación.</p><div class="bar-row"><div class="bar-label"><span>Principal</span><strong>168 h</strong></div><div class="track"><div class="bar" style="width:100.00%;background:#087e96"></div></div></div><div class="bar-row"><div class="bar-label"><span>SURA</span><strong>144 h</strong></div><div class="track"><div class="bar" style="width:85.71%;background:#087e96"></div></div></div><div class="bar-row"><div class="bar-label"><span>Coppel</span><strong>128 h</strong></div><div class="track"><div class="bar" style="width:76.19%;background:#087e96"></div></div></div><div class="bar-row"><div class="bar-label"><span>Genérico</span><strong>8 h</strong></div><div class="track"><div class="bar" style="width:4.76%;background:#087e96"></div></div></div></section>
+<section class="section card"><h2>Detalle complementario de registros incluidos en el consolidado</h2><p class="sub">Incluye los tres manuales SURA (144 h), Trámites y Registro Coppel (8 h) y MDD Principal (48 h). Las horas de SURA incluyen la atención de comentarios.</p><div class="manual-table-wrap"><table class="manual-table"><thead><tr><th>ID</th><th>Manual operativo</th><th>Administradora</th><th>Fecha de seguimiento</th><th>Seguimiento</th><th>Horas estimadas</th></tr></thead><tbody><tr><td>324</td><td>Plataforma / Comparador AcceSAR</td><td>Genérico</td><td>19–20 ago.</td><td>Versión final compartida a Negocio</td><td><strong>8 h</strong></td></tr><tr><td>415</td><td>Trámites y Registro</td><td>Coppel</td><td>18 ago.; seguimiento actual</td><td>En proceso; envío a Negocio y Testing registrado</td><td><strong>8 h</strong></td></tr><tr><td>527</td><td>Coreprint Watson Mini / Contactless</td><td>Principal</td><td>10 sep.</td><td>Enviado a Negocio y Testing; en espera de comentarios</td><td><strong>48 h</strong></td></tr><tr><td>415</td><td>Trámite de Registro</td><td>PEIS</td><td>7 sep.</td><td>Recepción y atención de comentarios</td><td><span class="real-hours-pending">Por definir</span></td></tr><tr><td>394</td><td>Retiro de Ahorro Voluntario AcceSAR</td><td>Coppel</td><td>2 y 19 oct.</td><td>Recepción de insumos y elaboración; fecha de envío por validar</td><td><strong>72 h</strong></td></tr><tr><td>211</td><td>Retiros Totales IMSS e ISSSTE</td><td>Coppel</td><td>5 y 14 oct.</td><td>Actualización de Plan Privado ISSSTE y revisión interna</td><td><span class="real-hours-pending">Por definir</span></td></tr><tr><td>470</td><td>Comparador de Conformación de Expediente de Identificación APP personalizada</td><td>Principal</td><td>6, 7, 15 y 16 oct.</td><td>Validación interna, Vo.Bo. de Negocio y envío a administradora</td><td><strong>24 h</strong></td></tr><tr><td>279</td><td>Retiros Parciales Desempleo ISSSTE</td><td>Principal</td><td>1 y 12 oct.</td><td>Recepción de insumos, elaboración y revisión interna</td><td><strong>48 h</strong></td></tr><tr><td>345</td><td>Retiros Parciales por Desempleo IMSS</td><td>SURA</td><td>7 oct.; seguimiento actual</td><td>Elaboración, actualización y atención de comentarios en proceso</td><td><strong>48 h</strong></td></tr><tr><td>345</td><td>Retiros Parciales por Matrimonio IMSS</td><td>SURA</td><td>7 oct.; seguimiento actual</td><td>Elaboración, actualización y atención de comentarios en proceso</td><td><strong>48 h</strong></td></tr><tr><td>345</td><td>Retiros Parciales ISSSTE</td><td>SURA</td><td>7 oct. y 3 dic.</td><td>Elaboración, actualización y atención de comentarios en proceso</td><td><strong>48 h</strong></td></tr><tr><td>446</td><td>Comparador de Documentos e Imágenes MDD Autoservicio</td><td>XXI Banorte</td><td>28 oct.</td><td>Seguimiento a programación de entrega de insumos</td><td><span class="real-hours-pending">Por definir</span></td></tr><tr><td>418</td><td>Mejoras de Reintegro AcceSAR</td><td>Coppel</td><td>23 y 26 oct.</td><td>Elaboración, validación, atención de comentarios y envío</td><td><strong>48 h</strong></td></tr><tr><td>—</td><td>MDD</td><td>Principal</td><td>Seguimiento actual; fecha exacta pendiente</td><td>En proceso</td><td><strong>48 h</strong></td></tr></tbody><tfoot><tr><td colspan="5"><strong>Total cuantificado</strong></td><td><strong>448 h</strong></td></tr></tfoot></table></div></section>
+<section class="training-divider" id="capacitacion"><div class="container"><span>Capacitación</span><h2>Formación o Certificación en Procesos Operativos del SAR</h2><p>Detalle de horas, seguimiento, revisión, comunicación, reportes, actualización y cierre por cliente.</p></div></section><section class="section card"><h2>Indicadores de capacitación · revisión</h2><p class="sub">Periodo general: 1 de enero al 15 de diciembre de 2026. Datos de seguimiento externo al 7 de diciembre. Cierre previsto; distribución estimada por actividad.</p><div class="manual-kpis"><div class="manual-kpi"><span>Instituciones</span><strong>6</strong><small>Incluye PROCESAR</small></div><div class="manual-kpi"><span>Participantes</span><strong>108</strong><small>Registros, no personas únicas</small></div><div class="manual-kpi"><span>Grupos</span><strong>9</strong><small>Sin Banco Sabadell</small></div><div class="manual-kpi"><span>Seguimientos</span><strong>56</strong><small>Externos cuantificados</small></div><div class="manual-kpi"><span>Horas de capacitación</span><strong>3,137 h</strong><small>Incluye 1,500 h de INBURSA y SURA</small></div></div></section><section class="section card"><h2>Horas totales del cliente — distribuidas por tipo de actividad</h2><p class="sub">Desglose de 3,137 horas estimadas, incluyendo 1,500 h de INBURSA y SURA aprobadas para este consolidado.</p><div class="activity-project-grid"><article class="activity-project-card"><div class="activity-project-head" style="border-top-color:#0f2f4f"><div><span class="activity-eyebrow">Distribución por cliente</span><h3>ISSSTE</h3><p>5 participantes · Concluido</p></div><div class="project-total">268 h</div></div><div class="academic-detail">Módulos II, III, V, VIII, X, XI y Foro SIRI · Seguimientos: Por cuantificar</div><div class="activity-project-body" data-sar-chart="3"><div class="project-donut" style="background:conic-gradient(#0f2f4f 0.00% 20.90%,#28668f 20.90% 32.84%,#d9a928 32.84% 41.79%,#2a9d8f 41.79% 48.51%,#7f9db0 48.51% 55.97%,#e85d35 55.97% 59.70%,#747d8c 59.70% 97.01%,#a86f47 97.01% 100.00%)"><div><strong>268</strong><span>horas</span></div></div><div class="project-legend"><div class="legend-item"><span class="dot" style="background:#0f2f4f"></span><span>Seguimiento a participantes</span><strong>56 h</strong></div><div class="legend-item"><span class="dot" style="background:#28668f"></span><span>Revisión y calificación</span><strong>32 h</strong></div><div class="legend-item"><span class="dot" style="background:#d9a928"></span><span>Correo / WhatsApp / Teams</span><strong>24 h</strong></div><div class="legend-item"><span class="dot" style="background:#2a9d8f"></span><span>Reportes semanales y ejecutivos</span><strong>18 h</strong></div><div class="legend-item"><span class="dot" style="background:#7f9db0"></span><span>Planeación y configuración</span><strong>20 h</strong></div><div class="legend-item"><span class="dot" style="background:#e85d35"></span><span>Reuniones y coordinación</span><strong>10 h</strong></div><div class="legend-item"><span class="dot" style="background:#747d8c"></span><span>Actualización y validación</span><strong>100 h</strong></div><div class="legend-item"><span class="dot" style="background:#a86f47"></span><span>Constancias y cierre</span><strong>8 h</strong></div></div></div><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>Tipo de actividad</th><th>Horas</th><th>Participación</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#0f2f4f"></span>Seguimiento a participantes</td><td><strong>56 h</strong></td><td>20.9%</td></tr><tr><td><span class="swatch" style="background:#28668f"></span>Revisión y calificación</td><td><strong>32 h</strong></td><td>11.9%</td></tr><tr><td><span class="swatch" style="background:#d9a928"></span>Correo / WhatsApp / Teams</td><td><strong>24 h</strong></td><td>9.0%</td></tr><tr><td><span class="swatch" style="background:#2a9d8f"></span>Reportes semanales y ejecutivos</td><td><strong>18 h</strong></td><td>6.7%</td></tr><tr><td><span class="swatch" style="background:#7f9db0"></span>Planeación y configuración</td><td><strong>20 h</strong></td><td>7.5%</td></tr><tr><td><span class="swatch" style="background:#e85d35"></span>Reuniones y coordinación</td><td><strong>10 h</strong></td><td>3.7%</td></tr><tr><td><span class="swatch" style="background:#747d8c"></span>Actualización y validación</td><td><strong>100 h</strong></td><td>37.3%</td></tr><tr><td><span class="swatch" style="background:#a86f47"></span>Constancias y cierre</td><td><strong>8 h</strong></td><td>3.0%</td></tr></tbody><tfoot><tr><th>Total</th><th>268 h</th><th>100%</th></tr></tfoot></table></div></article><article class="activity-project-card"><div class="activity-project-head" style="border-top-color:#1f5b83"><div><span class="activity-eyebrow">Distribución por cliente</span><h3>Coppel Operaciones</h3><p>23 participantes · Concluido</p></div><div class="project-total">790 h</div></div><div class="academic-detail">Módulos I–XII; 51 reconocimientos y 19 constancias · Seguimientos: 18</div><div class="activity-project-body" data-sar-chart="4"><div class="project-donut" style="background:conic-gradient(#0f2f4f 0.00% 25.95%,#28668f 25.95% 41.14%,#d9a928 41.14% 53.16%,#2a9d8f 53.16% 60.13%,#7f9db0 60.13% 65.82%,#e85d35 65.82% 68.99%,#747d8c 68.99% 90.51%,#a86f47 90.51% 100.00%)"><div><strong>790</strong><span>horas</span></div></div><div class="project-legend"><div class="legend-item"><span class="dot" style="background:#0f2f4f"></span><span>Seguimiento a participantes</span><strong>205 h</strong></div><div class="legend-item"><span class="dot" style="background:#28668f"></span><span>Revisión y calificación</span><strong>120 h</strong></div><div class="legend-item"><span class="dot" style="background:#d9a928"></span><span>Correo / WhatsApp / Teams</span><strong>95 h</strong></div><div class="legend-item"><span class="dot" style="background:#2a9d8f"></span><span>Reportes semanales y ejecutivos</span><strong>55 h</strong></div><div class="legend-item"><span class="dot" style="background:#7f9db0"></span><span>Planeación y configuración</span><strong>45 h</strong></div><div class="legend-item"><span class="dot" style="background:#e85d35"></span><span>Reuniones y coordinación</span><strong>25 h</strong></div><div class="legend-item"><span class="dot" style="background:#747d8c"></span><span>Actualización y validación</span><strong>170 h</strong></div><div class="legend-item"><span class="dot" style="background:#a86f47"></span><span>Constancias y cierre</span><strong>75 h</strong></div></div></div><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>Tipo de actividad</th><th>Horas</th><th>Participación</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#0f2f4f"></span>Seguimiento a participantes</td><td><strong>205 h</strong></td><td>25.9%</td></tr><tr><td><span class="swatch" style="background:#28668f"></span>Revisión y calificación</td><td><strong>120 h</strong></td><td>15.2%</td></tr><tr><td><span class="swatch" style="background:#d9a928"></span>Correo / WhatsApp / Teams</td><td><strong>95 h</strong></td><td>12.0%</td></tr><tr><td><span class="swatch" style="background:#2a9d8f"></span>Reportes semanales y ejecutivos</td><td><strong>55 h</strong></td><td>7.0%</td></tr><tr><td><span class="swatch" style="background:#7f9db0"></span>Planeación y configuración</td><td><strong>45 h</strong></td><td>5.7%</td></tr><tr><td><span class="swatch" style="background:#e85d35"></span>Reuniones y coordinación</td><td><strong>25 h</strong></td><td>3.2%</td></tr><tr><td><span class="swatch" style="background:#747d8c"></span>Actualización y validación</td><td><strong>170 h</strong></td><td>21.5%</td></tr><tr><td><span class="swatch" style="background:#a86f47"></span>Constancias y cierre</td><td><strong>75 h</strong></td><td>9.5%</td></tr></tbody><tfoot><tr><th>Total</th><th>790 h</th><th>100%</th></tr></tfoot></table></div></article><article class="activity-project-card"><div class="activity-project-head" style="border-top-color:#d5a62e"><div><span class="activity-eyebrow">Distribución por cliente</span><h3>Coppel Contraloría</h3><p>6 participantes · En ejecución</p></div><div class="project-total">277 h</div></div><div class="academic-detail">Módulo I concluido; Módulo II, Unidad 4 · Seguimientos: 8</div><div class="activity-project-body" data-sar-chart="5"><div class="project-donut" style="background:conic-gradient(#0f2f4f 0.00% 25.27%,#28668f 25.27% 38.27%,#d9a928 38.27% 49.82%,#2a9d8f 49.82% 57.04%,#7f9db0 57.04% 63.54%,#e85d35 63.54% 67.15%,#747d8c 67.15% 88.81%,#a86f47 88.81% 96.39%,#8b5cf6 96.39% 100.00%)"><div><strong>277</strong><span>horas</span></div></div><div class="project-legend"><div class="legend-item"><span class="dot" style="background:#0f2f4f"></span><span>Seguimiento a participantes</span><strong>70 h</strong></div><div class="legend-item"><span class="dot" style="background:#28668f"></span><span>Revisión y calificación</span><strong>36 h</strong></div><div class="legend-item"><span class="dot" style="background:#d9a928"></span><span>Correo / WhatsApp / Teams</span><strong>32 h</strong></div><div class="legend-item"><span class="dot" style="background:#2a9d8f"></span><span>Reportes semanales y ejecutivos</span><strong>20 h</strong></div><div class="legend-item"><span class="dot" style="background:#7f9db0"></span><span>Planeación y configuración</span><strong>18 h</strong></div><div class="legend-item"><span class="dot" style="background:#e85d35"></span><span>Reuniones y coordinación</span><strong>10 h</strong></div><div class="legend-item"><span class="dot" style="background:#747d8c"></span><span>Actualización y validación</span><strong>60 h</strong></div><div class="legend-item"><span class="dot" style="background:#a86f47"></span><span>Constancias y cierre</span><strong>21 h</strong></div><div class="legend-item"><span class="dot" style="background:#8b5cf6"></span><span>Incidencias y reaperturas</span><strong>10 h</strong></div></div></div><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>Tipo de actividad</th><th>Horas</th><th>Participación</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#0f2f4f"></span>Seguimiento a participantes</td><td><strong>70 h</strong></td><td>25.3%</td></tr><tr><td><span class="swatch" style="background:#28668f"></span>Revisión y calificación</td><td><strong>36 h</strong></td><td>13.0%</td></tr><tr><td><span class="swatch" style="background:#d9a928"></span>Correo / WhatsApp / Teams</td><td><strong>32 h</strong></td><td>11.6%</td></tr><tr><td><span class="swatch" style="background:#2a9d8f"></span>Reportes semanales y ejecutivos</td><td><strong>20 h</strong></td><td>7.2%</td></tr><tr><td><span class="swatch" style="background:#7f9db0"></span>Planeación y configuración</td><td><strong>18 h</strong></td><td>6.5%</td></tr><tr><td><span class="swatch" style="background:#e85d35"></span>Reuniones y coordinación</td><td><strong>10 h</strong></td><td>3.6%</td></tr><tr><td><span class="swatch" style="background:#747d8c"></span>Actualización y validación</td><td><strong>60 h</strong></td><td>21.7%</td></tr><tr><td><span class="swatch" style="background:#a86f47"></span>Constancias y cierre</td><td><strong>21 h</strong></td><td>7.6%</td></tr><tr><td><span class="swatch" style="background:#8b5cf6"></span>Incidencias y reaperturas</td><td><strong>10 h</strong></td><td>3.6%</td></tr></tbody><tfoot><tr><th>Total</th><th>277 h</th><th>100%</th></tr></tfoot></table></div></article><article class="activity-project-card"><div class="activity-project-head" style="border-top-color:#2a9d8f"><div><span class="activity-eyebrow">Distribución por cliente</span><h3>PENSIONISSSTE</h3><p>30 participantes · Concluido</p></div><div class="project-total">120 h</div></div><div class="academic-detail">29 reconocimientos y 1 constancia; cierre 17 de agosto · Seguimientos: 6</div><div class="activity-project-body" data-sar-chart="6"><div class="project-donut" style="background:conic-gradient(#0f2f4f 0.00% 26.67%,#28668f 26.67% 41.67%,#d9a928 41.67% 55.00%,#2a9d8f 55.00% 63.33%,#7f9db0 63.33% 73.33%,#e85d35 73.33% 77.50%,#a86f47 77.50% 80.00%,#8b5cf6 80.00% 100.00%)"><div><strong>120</strong><span>horas</span></div></div><div class="project-legend"><div class="legend-item"><span class="dot" style="background:#0f2f4f"></span><span>Seguimiento a participantes</span><strong>32 h</strong></div><div class="legend-item"><span class="dot" style="background:#28668f"></span><span>Revisión y calificación</span><strong>18 h</strong></div><div class="legend-item"><span class="dot" style="background:#d9a928"></span><span>Correo / WhatsApp / Teams</span><strong>16 h</strong></div><div class="legend-item"><span class="dot" style="background:#2a9d8f"></span><span>Reportes semanales y ejecutivos</span><strong>10 h</strong></div><div class="legend-item"><span class="dot" style="background:#7f9db0"></span><span>Planeación y configuración</span><strong>12 h</strong></div><div class="legend-item"><span class="dot" style="background:#e85d35"></span><span>Reuniones y coordinación</span><strong>5 h</strong></div><div class="legend-item"><span class="dot" style="background:#747d8c"></span><span>Actualización y validación</span><strong>0 h</strong></div><div class="legend-item"><span class="dot" style="background:#a86f47"></span><span>Constancias y cierre</span><strong>3 h</strong></div><div class="legend-item"><span class="dot" style="background:#8b5cf6"></span><span>Incidencias y reaperturas</span><strong>24 h</strong></div></div></div><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>Tipo de actividad</th><th>Horas</th><th>Participación</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#0f2f4f"></span>Seguimiento a participantes</td><td><strong>32 h</strong></td><td>26.7%</td></tr><tr><td><span class="swatch" style="background:#28668f"></span>Revisión y calificación</td><td><strong>18 h</strong></td><td>15.0%</td></tr><tr><td><span class="swatch" style="background:#d9a928"></span>Correo / WhatsApp / Teams</td><td><strong>16 h</strong></td><td>13.3%</td></tr><tr><td><span class="swatch" style="background:#2a9d8f"></span>Reportes semanales y ejecutivos</td><td><strong>10 h</strong></td><td>8.3%</td></tr><tr><td><span class="swatch" style="background:#7f9db0"></span>Planeación y configuración</td><td><strong>12 h</strong></td><td>10.0%</td></tr><tr><td><span class="swatch" style="background:#e85d35"></span>Reuniones y coordinación</td><td><strong>5 h</strong></td><td>4.2%</td></tr><tr><td><span class="swatch" style="background:#747d8c"></span>Actualización y validación</td><td><strong>0 h</strong></td><td>0.0%</td></tr><tr><td><span class="swatch" style="background:#a86f47"></span>Constancias y cierre</td><td><strong>3 h</strong></td><td>2.5%</td></tr><tr><td><span class="swatch" style="background:#8b5cf6"></span>Incidencias y reaperturas</td><td><strong>24 h</strong></td><td>20.0%</td></tr></tbody><tfoot><tr><th>Total</th><th>120 h</th><th>100%</th></tr></tfoot></table></div></article><article class="activity-project-card"><div class="activity-project-head" style="border-top-color:#7c3aed"><div><span class="activity-eyebrow">Distribución por cliente</span><h3>PROCESAR Interno</h3><p>29 iniciales / 23 activos participantes · En ejecución</p></div><div class="project-total">182 h</div></div><div class="academic-detail">Módulos I, II y III concluidos según tablero principal; 23 activos registrados · Seguimientos: Por cuantificar</div><div class="activity-project-body" data-sar-chart="7"><div class="project-donut" style="background:conic-gradient(#0f2f4f 0.00% 14.84%,#28668f 14.84% 28.57%,#d9a928 28.57% 39.56%,#2a9d8f 39.56% 48.90%,#7f9db0 48.90% 57.14%,#e85d35 57.14% 59.89%,#747d8c 59.89% 84.62%,#a86f47 84.62% 94.51%,#8b5cf6 94.51% 100.00%)"><div><strong>182</strong><span>horas</span></div></div><div class="project-legend"><div class="legend-item"><span class="dot" style="background:#0f2f4f"></span><span>Seguimiento a participantes</span><strong>27 h</strong></div><div class="legend-item"><span class="dot" style="background:#28668f"></span><span>Revisión y calificación</span><strong>25 h</strong></div><div class="legend-item"><span class="dot" style="background:#d9a928"></span><span>Correo / WhatsApp / Teams</span><strong>20 h</strong></div><div class="legend-item"><span class="dot" style="background:#2a9d8f"></span><span>Reportes semanales y ejecutivos</span><strong>17 h</strong></div><div class="legend-item"><span class="dot" style="background:#7f9db0"></span><span>Planeación y configuración</span><strong>15 h</strong></div><div class="legend-item"><span class="dot" style="background:#e85d35"></span><span>Reuniones y coordinación</span><strong>5 h</strong></div><div class="legend-item"><span class="dot" style="background:#747d8c"></span><span>Actualización y validación</span><strong>45 h</strong></div><div class="legend-item"><span class="dot" style="background:#a86f47"></span><span>Constancias y cierre</span><strong>18 h</strong></div><div class="legend-item"><span class="dot" style="background:#8b5cf6"></span><span>Incidencias y reaperturas</span><strong>10 h</strong></div></div></div><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>Tipo de actividad</th><th>Horas</th><th>Participación</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#0f2f4f"></span>Seguimiento a participantes</td><td><strong>27 h</strong></td><td>14.8%</td></tr><tr><td><span class="swatch" style="background:#28668f"></span>Revisión y calificación</td><td><strong>25 h</strong></td><td>13.7%</td></tr><tr><td><span class="swatch" style="background:#d9a928"></span>Correo / WhatsApp / Teams</td><td><strong>20 h</strong></td><td>11.0%</td></tr><tr><td><span class="swatch" style="background:#2a9d8f"></span>Reportes semanales y ejecutivos</td><td><strong>17 h</strong></td><td>9.3%</td></tr><tr><td><span class="swatch" style="background:#7f9db0"></span>Planeación y configuración</td><td><strong>15 h</strong></td><td>8.2%</td></tr><tr><td><span class="swatch" style="background:#e85d35"></span>Reuniones y coordinación</td><td><strong>5 h</strong></td><td>2.7%</td></tr><tr><td><span class="swatch" style="background:#747d8c"></span>Actualización y validación</td><td><strong>45 h</strong></td><td>24.7%</td></tr><tr><td><span class="swatch" style="background:#a86f47"></span>Constancias y cierre</td><td><strong>18 h</strong></td><td>9.9%</td></tr><tr><td><span class="swatch" style="background:#8b5cf6"></span>Incidencias y reaperturas</td><td><strong>10 h</strong></td><td>5.5%</td></tr></tbody><tfoot><tr><th>Total</th><th>182 h</th><th>100%</th></tr></tfoot></table></div></article><article class="activity-project-card"><div class="activity-project-head" style="border-top-color:#087e96"><div><span class="activity-eyebrow">Distribución por cliente</span><h3>INBURSA · Grupo 1</h3><p>7 participantes · Concluido</p></div><div class="project-total">250 h</div></div><div class="academic-detail">Módulo IV; 5 reconocimientos, 1 constancia y reporte final · Seguimientos: 5</div><div class="activity-project-body" data-sar-chart="20"><div class="project-donut" style="background:conic-gradient(#0f2f4f 0.000000% 18.000000%,#28668f 18.000000% 32.000000%,#d9a928 32.000000% 44.000000%,#2a9d8f 44.000000% 52.000000%,#7f9db0 52.000000% 62.000000%,#e85d35 62.000000% 68.000000%,#747d8c 68.000000% 88.000000%,#a86f47 88.000000% 96.000000%,#8b5cf6 96.000000% 100.000000%);"><div><strong>250</strong><span>horas estimadas</span></div></div><div class="project-legend"><div class="legend-item"><span class="dot" style="background:#0f2f4f"></span><span>Seguimiento a participantes</span><strong>45 h</strong></div><div class="legend-item"><span class="dot" style="background:#28668f"></span><span>Revisión y calificación</span><strong>35 h</strong></div><div class="legend-item"><span class="dot" style="background:#d9a928"></span><span>Correo / WhatsApp / Teams</span><strong>30 h</strong></div><div class="legend-item"><span class="dot" style="background:#2a9d8f"></span><span>Reportes semanales y ejecutivos</span><strong>20 h</strong></div><div class="legend-item"><span class="dot" style="background:#7f9db0"></span><span>Planeación y configuración</span><strong>25 h</strong></div><div class="legend-item"><span class="dot" style="background:#e85d35"></span><span>Reuniones y coordinación</span><strong>15 h</strong></div><div class="legend-item"><span class="dot" style="background:#747d8c"></span><span>Actualización y validación</span><strong>50 h</strong></div><div class="legend-item"><span class="dot" style="background:#a86f47"></span><span>Constancias y cierre</span><strong>20 h</strong></div><div class="legend-item"><span class="dot" style="background:#8b5cf6"></span><span>Incidencias y reaperturas</span><strong>10 h</strong></div></div></div><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>Tipo de actividad</th><th>Horas</th><th>Participación</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#0f2f4f"></span>Seguimiento a participantes</td><td>45 h</td><td>18.0%</td></tr><tr><td><span class="swatch" style="background:#28668f"></span>Revisión y calificación</td><td>35 h</td><td>14.0%</td></tr><tr><td><span class="swatch" style="background:#d9a928"></span>Correo / WhatsApp / Teams</td><td>30 h</td><td>12.0%</td></tr><tr><td><span class="swatch" style="background:#2a9d8f"></span>Reportes semanales y ejecutivos</td><td>20 h</td><td>8.0%</td></tr><tr><td><span class="swatch" style="background:#7f9db0"></span>Planeación y configuración</td><td>25 h</td><td>10.0%</td></tr><tr><td><span class="swatch" style="background:#e85d35"></span>Reuniones y coordinación</td><td>15 h</td><td>6.0%</td></tr><tr><td><span class="swatch" style="background:#747d8c"></span>Actualización y validación</td><td>50 h</td><td>20.0%</td></tr><tr><td><span class="swatch" style="background:#a86f47"></span>Constancias y cierre</td><td>20 h</td><td>8.0%</td></tr><tr><td><span class="swatch" style="background:#8b5cf6"></span>Incidencias y reaperturas</td><td>10 h</td><td>4.0%</td></tr></tbody><tfoot><tr><th>Total</th><th>250 h</th><th>100%</th></tr></tfoot></table></div></article><article class="activity-project-card"><div class="activity-project-head" style="border-top-color:#087e96"><div><span class="activity-eyebrow">Distribución por cliente</span><h3>INBURSA · Grupo 2</h3><p>2 participantes · En proceso</p></div><div class="project-total">350 h</div></div><div class="academic-detail">I y V concluidos; IX, Unidad 5 · Seguimientos: 11</div><div class="activity-project-body" data-sar-chart="21"><div class="project-donut" style="background:conic-gradient(#0f2f4f 0.000000% 18.571429%,#28668f 18.571429% 32.857143%,#d9a928 32.857143% 44.285714%,#2a9d8f 44.285714% 52.857143%,#7f9db0 52.857143% 64.285714%,#e85d35 64.285714% 70.000000%,#747d8c 70.000000% 90.000000%,#a86f47 90.000000% 95.714286%,#8b5cf6 95.714286% 100.000000%);"><div><strong>350</strong><span>horas estimadas</span></div></div><div class="project-legend"><div class="legend-item"><span class="dot" style="background:#0f2f4f"></span><span>Seguimiento a participantes</span><strong>65 h</strong></div><div class="legend-item"><span class="dot" style="background:#28668f"></span><span>Revisión y calificación</span><strong>50 h</strong></div><div class="legend-item"><span class="dot" style="background:#d9a928"></span><span>Correo / WhatsApp / Teams</span><strong>40 h</strong></div><div class="legend-item"><span class="dot" style="background:#2a9d8f"></span><span>Reportes semanales y ejecutivos</span><strong>30 h</strong></div><div class="legend-item"><span class="dot" style="background:#7f9db0"></span><span>Planeación y configuración</span><strong>40 h</strong></div><div class="legend-item"><span class="dot" style="background:#e85d35"></span><span>Reuniones y coordinación</span><strong>20 h</strong></div><div class="legend-item"><span class="dot" style="background:#747d8c"></span><span>Actualización y validación</span><strong>70 h</strong></div><div class="legend-item"><span class="dot" style="background:#a86f47"></span><span>Constancias y cierre</span><strong>20 h</strong></div><div class="legend-item"><span class="dot" style="background:#8b5cf6"></span><span>Incidencias y reaperturas</span><strong>15 h</strong></div></div></div><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>Tipo de actividad</th><th>Horas</th><th>Participación</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#0f2f4f"></span>Seguimiento a participantes</td><td>65 h</td><td>18.6%</td></tr><tr><td><span class="swatch" style="background:#28668f"></span>Revisión y calificación</td><td>50 h</td><td>14.3%</td></tr><tr><td><span class="swatch" style="background:#d9a928"></span>Correo / WhatsApp / Teams</td><td>40 h</td><td>11.4%</td></tr><tr><td><span class="swatch" style="background:#2a9d8f"></span>Reportes semanales y ejecutivos</td><td>30 h</td><td>8.6%</td></tr><tr><td><span class="swatch" style="background:#7f9db0"></span>Planeación y configuración</td><td>40 h</td><td>11.4%</td></tr><tr><td><span class="swatch" style="background:#e85d35"></span>Reuniones y coordinación</td><td>20 h</td><td>5.7%</td></tr><tr><td><span class="swatch" style="background:#747d8c"></span>Actualización y validación</td><td>70 h</td><td>20.0%</td></tr><tr><td><span class="swatch" style="background:#a86f47"></span>Constancias y cierre</td><td>20 h</td><td>5.7%</td></tr><tr><td><span class="swatch" style="background:#8b5cf6"></span>Incidencias y reaperturas</td><td>15 h</td><td>4.3%</td></tr></tbody><tfoot><tr><th>Total</th><th>350 h</th><th>100%</th></tr></tfoot></table></div></article><article class="activity-project-card"><div class="activity-project-head" style="border-top-color:#d5a62e"><div><span class="activity-eyebrow">Distribución por cliente</span><h3>SURA · Grupo 1</h3><p>5 participantes · En proceso</p></div><div class="project-total">450 h</div></div><div class="academic-detail">Módulo IV; 2 reconocimientos, 3 pendientes; clase abierta 29 de octubre · Seguimientos: 8</div><div class="activity-project-body" data-sar-chart="22"><div class="project-donut" style="background:conic-gradient(#0f2f4f 0.000000% 18.888889%,#28668f 18.888889% 33.333333%,#d9a928 33.333333% 45.555556%,#2a9d8f 45.555556% 54.444444%,#7f9db0 54.444444% 62.222222%,#e85d35 62.222222% 70.000000%,#747d8c 70.000000% 88.888889%,#a86f47 88.888889% 94.444444%,#8b5cf6 94.444444% 100.000000%);"><div><strong>450</strong><span>horas estimadas</span></div></div><div class="project-legend"><div class="legend-item"><span class="dot" style="background:#0f2f4f"></span><span>Seguimiento a participantes</span><strong>85 h</strong></div><div class="legend-item"><span class="dot" style="background:#28668f"></span><span>Revisión y calificación</span><strong>65 h</strong></div><div class="legend-item"><span class="dot" style="background:#d9a928"></span><span>Correo / WhatsApp / Teams</span><strong>55 h</strong></div><div class="legend-item"><span class="dot" style="background:#2a9d8f"></span><span>Reportes semanales y ejecutivos</span><strong>40 h</strong></div><div class="legend-item"><span class="dot" style="background:#7f9db0"></span><span>Planeación y configuración</span><strong>35 h</strong></div><div class="legend-item"><span class="dot" style="background:#e85d35"></span><span>Reuniones y coordinación</span><strong>35 h</strong></div><div class="legend-item"><span class="dot" style="background:#747d8c"></span><span>Actualización y validación</span><strong>85 h</strong></div><div class="legend-item"><span class="dot" style="background:#a86f47"></span><span>Constancias y cierre</span><strong>25 h</strong></div><div class="legend-item"><span class="dot" style="background:#8b5cf6"></span><span>Incidencias y reaperturas</span><strong>25 h</strong></div></div></div><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>Tipo de actividad</th><th>Horas</th><th>Participación</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#0f2f4f"></span>Seguimiento a participantes</td><td>85 h</td><td>18.9%</td></tr><tr><td><span class="swatch" style="background:#28668f"></span>Revisión y calificación</td><td>65 h</td><td>14.4%</td></tr><tr><td><span class="swatch" style="background:#d9a928"></span>Correo / WhatsApp / Teams</td><td>55 h</td><td>12.2%</td></tr><tr><td><span class="swatch" style="background:#2a9d8f"></span>Reportes semanales y ejecutivos</td><td>40 h</td><td>8.9%</td></tr><tr><td><span class="swatch" style="background:#7f9db0"></span>Planeación y configuración</td><td>35 h</td><td>7.8%</td></tr><tr><td><span class="swatch" style="background:#e85d35"></span>Reuniones y coordinación</td><td>35 h</td><td>7.8%</td></tr><tr><td><span class="swatch" style="background:#747d8c"></span>Actualización y validación</td><td>85 h</td><td>18.9%</td></tr><tr><td><span class="swatch" style="background:#a86f47"></span>Constancias y cierre</td><td>25 h</td><td>5.6%</td></tr><tr><td><span class="swatch" style="background:#8b5cf6"></span>Incidencias y reaperturas</td><td>25 h</td><td>5.6%</td></tr></tbody><tfoot><tr><th>Total</th><th>450 h</th><th>100%</th></tr></tfoot></table></div></article><article class="activity-project-card"><div class="activity-project-head" style="border-top-color:#d5a62e"><div><span class="activity-eyebrow">Distribución por cliente</span><h3>SURA · Grupo 2</h3><p>1 participante · En proceso</p></div><div class="project-total">450 h</div></div><div class="academic-detail">IV concluido; II en curso; III, IX, X y XI pendientes · Seguimientos: Por cuantificar</div><div class="activity-project-body" data-sar-chart="23"><div class="project-donut" style="background:conic-gradient(#0f2f4f 0.000000% 16.666667%,#28668f 16.666667% 30.000000%,#d9a928 30.000000% 41.111111%,#2a9d8f 41.111111% 48.888889%,#7f9db0 48.888889% 61.111111%,#e85d35 61.111111% 67.777778%,#747d8c 67.777778% 90.000000%,#a86f47 90.000000% 94.444444%,#8b5cf6 94.444444% 100.000000%);"><div><strong>450</strong><span>horas estimadas</span></div></div><div class="project-legend"><div class="legend-item"><span class="dot" style="background:#0f2f4f"></span><span>Seguimiento a participantes</span><strong>75 h</strong></div><div class="legend-item"><span class="dot" style="background:#28668f"></span><span>Revisión y calificación</span><strong>60 h</strong></div><div class="legend-item"><span class="dot" style="background:#d9a928"></span><span>Correo / WhatsApp / Teams</span><strong>50 h</strong></div><div class="legend-item"><span class="dot" style="background:#2a9d8f"></span><span>Reportes semanales y ejecutivos</span><strong>35 h</strong></div><div class="legend-item"><span class="dot" style="background:#7f9db0"></span><span>Planeación y configuración</span><strong>55 h</strong></div><div class="legend-item"><span class="dot" style="background:#e85d35"></span><span>Reuniones y coordinación</span><strong>30 h</strong></div><div class="legend-item"><span class="dot" style="background:#747d8c"></span><span>Actualización y validación</span><strong>100 h</strong></div><div class="legend-item"><span class="dot" style="background:#a86f47"></span><span>Constancias y cierre</span><strong>20 h</strong></div><div class="legend-item"><span class="dot" style="background:#8b5cf6"></span><span>Incidencias y reaperturas</span><strong>25 h</strong></div></div></div><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>Tipo de actividad</th><th>Horas</th><th>Participación</th></tr></thead><tbody><tr><td><span class="swatch" style="background:#0f2f4f"></span>Seguimiento a participantes</td><td>75 h</td><td>16.7%</td></tr><tr><td><span class="swatch" style="background:#28668f"></span>Revisión y calificación</td><td>60 h</td><td>13.3%</td></tr><tr><td><span class="swatch" style="background:#d9a928"></span>Correo / WhatsApp / Teams</td><td>50 h</td><td>11.1%</td></tr><tr><td><span class="swatch" style="background:#2a9d8f"></span>Reportes semanales y ejecutivos</td><td>35 h</td><td>7.8%</td></tr><tr><td><span class="swatch" style="background:#7f9db0"></span>Planeación y configuración</td><td>55 h</td><td>12.2%</td></tr><tr><td><span class="swatch" style="background:#e85d35"></span>Reuniones y coordinación</td><td>30 h</td><td>6.7%</td></tr><tr><td><span class="swatch" style="background:#747d8c"></span>Actualización y validación</td><td>100 h</td><td>22.2%</td></tr><tr><td><span class="swatch" style="background:#a86f47"></span>Constancias y cierre</td><td>20 h</td><td>4.4%</td></tr><tr><td><span class="swatch" style="background:#8b5cf6"></span>Incidencias y reaperturas</td><td>25 h</td><td>5.6%</td></tr></tbody><tfoot><tr><th>Total</th><th>450 h</th><th>100%</th></tr></tfoot></table></div></article></div></section>
+<section class="section grid2">
+<div class="card" data-sar-chart="8">
+<h2>Horas de capacitación por cliente</h2>
+<p class="sub">Comparativo visual de la carga cuantificada.</p>
+<div class="bar-row"><div class="bar-label"><span>Coppel Operaciones</span><strong>790 h</strong></div><div class="track"><div class="bar" style="width:100.000%;background:#1f5b83"></div></div></div><div class="bar-row"><div class="bar-label"><span>SURA Grupo 1</span><strong>450 h</strong></div><div class="track"><div class="bar" style="width:56.962%;background:#2a9d8f"></div></div></div><div class="bar-row"><div class="bar-label"><span>SURA Grupo 2</span><strong>450 h</strong></div><div class="track"><div class="bar" style="width:56.962%;background:#60b8ad"></div></div></div><div class="bar-row"><div class="bar-label"><span>INBURSA Grupo 2</span><strong>350 h</strong></div><div class="track"><div class="bar" style="width:44.304%;background:#d5a62e"></div></div></div><div class="bar-row"><div class="bar-label"><span>Coppel Contraloría</span><strong>277 h</strong></div><div class="track"><div class="bar" style="width:35.063%;background:#c08d35"></div></div></div><div class="bar-row"><div class="bar-label"><span>ISSSTE</span><strong>268 h</strong></div><div class="track"><div class="bar" style="width:33.924%;background:#0f2f4f"></div></div></div><div class="bar-row"><div class="bar-label"><span>INBURSA Grupo 1</span><strong>250 h</strong></div><div class="track"><div class="bar" style="width:31.646%;background:#e85d35"></div></div></div><div class="bar-row"><div class="bar-label"><span>PROCESAR Interno</span><strong>182 h</strong></div><div class="track"><div class="bar" style="width:23.038%;background:#7c3aed"></div></div></div><div class="bar-row"><div class="bar-label"><span>PENSIONISSSTE</span><strong>120 h</strong></div><div class="track"><div class="bar" style="width:15.190%;background:#7f9db0"></div></div></div></div>
+<div class="card">
+<h2>Distribución de horas de capacitación</h2>
+<p class="sub">Participación de cada cliente sobre las 3,137 horas de capacitación.</p>
+<div class="donut-wrap" data-sar-chart="9">
+<div class="donut" style="background:conic-gradient(#1f5b83 0.000000% 25.183296%,#2a9d8f 25.183296% 39.528212%,#60b8ad 39.528212% 53.873127%,#d5a62e 53.873127% 65.030284%,#c08d35 65.030284% 73.860376%,#0f2f4f 73.860376% 82.403570%,#e85d35 82.403570% 90.372968%,#7c3aed 90.372968% 96.174689%,#7f9db0 96.174689% 100.000000%);"></div>
+<div class="legend"><div class="legend-item"><span class="dot" style="background:#1f5b83"></span>Coppel Operaciones — 790 h (25.2%)</div><div class="legend-item"><span class="dot" style="background:#2a9d8f"></span>SURA Grupo 1 — 450 h (14.3%)</div><div class="legend-item"><span class="dot" style="background:#60b8ad"></span>SURA Grupo 2 — 450 h (14.3%)</div><div class="legend-item"><span class="dot" style="background:#d5a62e"></span>INBURSA Grupo 2 — 350 h (11.2%)</div><div class="legend-item"><span class="dot" style="background:#c08d35"></span>Coppel Contraloría — 277 h (8.8%)</div><div class="legend-item"><span class="dot" style="background:#0f2f4f"></span>ISSSTE — 268 h (8.5%)</div><div class="legend-item"><span class="dot" style="background:#e85d35"></span>INBURSA Grupo 1 — 250 h (8.0%)</div><div class="legend-item"><span class="dot" style="background:#7c3aed"></span>PROCESAR Interno — 182 h (5.8%)</div><div class="legend-item"><span class="dot" style="background:#7f9db0"></span>PENSIONISSSTE — 120 h (3.8%)</div></div>
+</div>
+</div>
+</section>
+<section class="section grid2">
+<div class="card" data-sar-chart="10">
+<h2>Participantes por cliente</h2>
+<p class="sub">Registros de participantes por institución; PROCESAR considera 29 iniciales. No incluye Banco Sabadell.</p>
+<div class="bar-row"><div class="bar-label"><span>PENSIONISSSTE</span><strong>30</strong></div><div class="track"><div class="bar" style="width:100.00%;background:#087e96"></div></div></div><div class="bar-row"><div class="bar-label"><span>AFORE Coppel</span><strong>29</strong></div><div class="track"><div class="bar" style="width:96.67%;background:#087e96"></div></div></div><div class="bar-row"><div class="bar-label"><span>PROCESAR Interno</span><strong>29</strong></div><div class="track"><div class="bar" style="width:96.67%;background:#087e96"></div></div></div><div class="bar-row"><div class="bar-label"><span>INBURSA</span><strong>9</strong></div><div class="track"><div class="bar" style="width:30.00%;background:#087e96"></div></div></div><div class="bar-row"><div class="bar-label"><span>SURA</span><strong>6</strong></div><div class="track"><div class="bar" style="width:20.00%;background:#087e96"></div></div></div><div class="bar-row"><div class="bar-label"><span>ISSSTE</span><strong>5</strong></div><div class="track"><div class="bar" style="width:16.67%;background:#087e96"></div></div></div></div>
+<div class="card">
+<h2>Avance de PROCESAR</h2>
+<p class="sub">Tres módulos concluidos de un total de doce.</p>
+<div class="module-chart" data-sar-chart="11">
+<div class="module-col"><div class="module-bar done" style="height:100%"></div><span class="module-lbl">I</span></div>
+<div class="module-col"><div class="module-bar done" style="height:100%"></div><span class="module-lbl">II</span></div>
+<div class="module-col"><div class="module-bar done" style="height:100%"></div><span class="module-lbl">III</span></div>
+<div class="module-col"><div class="module-bar" style="height:18%"></div><span class="module-lbl">IV</span></div>
+<div class="module-col"><div class="module-bar" style="height:18%"></div><span class="module-lbl">V</span></div>
+<div class="module-col"><div class="module-bar" style="height:18%"></div><span class="module-lbl">VI</span></div>
+<div class="module-col"><div class="module-bar" style="height:18%"></div><span class="module-lbl">VII</span></div>
+<div class="module-col"><div class="module-bar" style="height:18%"></div><span class="module-lbl">VIII</span></div>
+<div class="module-col"><div class="module-bar" style="height:18%"></div><span class="module-lbl">IX</span></div>
+<div class="module-col"><div class="module-bar" style="height:18%"></div><span class="module-lbl">X</span></div>
+<div class="module-col"><div class="module-bar" style="height:18%"></div><span class="module-lbl">XI</span></div>
+<div class="module-col"><div class="module-bar" style="height:18%"></div><span class="module-lbl">XII</span></div>
+</div>
+<div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-top:18px">
+<div class="kpi"><span>Avance global</span><strong>25%</strong></div>
+<div class="kpi"><span>Iniciales</span><strong>29</strong></div>
+<div class="kpi"><span>Activos</span><strong>23</strong></div>
+</div>
+</div>
+</section>
+<section class="section"><h2>Seguimiento académico por institución y grupo</h2><p class="sub">Datos del tablero publicado con corte al 7 de diciembre y del dashboard principal para PROCESAR. Se integran las estimaciones aprobadas para INBURSA y SURA.</p><div class="manual-table-wrap"><table class="manual-table"><thead><tr><th>Institución / grupo</th><th>Participantes</th><th>Seguimientos</th><th>Estado</th><th>Avance y resultados</th><th>Horas estimadas</th></tr></thead><tbody><tr><td>Coppel Operaciones</td><td>23</td><td>18</td><td>Concluido</td><td>Módulos I–XII; 51 reconocimientos y 19 constancias</td><td>790 h</td></tr><tr><td>Coppel Contraloría</td><td>6</td><td>8</td><td>En proceso</td><td>Módulo I concluido; Módulo II, Unidad 4</td><td>277 h</td></tr><tr><td>ISSSTE</td><td>5</td><td>Por cuantificar</td><td>Concluido</td><td>Módulos II, III, V, VIII, X, XI y Foro SIRI</td><td>268 h</td></tr><tr><td>PENSIONISSSTE</td><td>30</td><td>6</td><td>Concluido</td><td>29 reconocimientos y 1 constancia; cierre 17 de agosto</td><td>120 h</td></tr><tr><td>INBURSA · Grupo 1</td><td>7</td><td>5</td><td>Concluido</td><td>Módulo IV; 5 reconocimientos, 1 constancia y reporte final</td><td>250 h</td></tr><tr><td>INBURSA · Grupo 2</td><td>2</td><td>11</td><td>En proceso</td><td>I y V concluidos; IX, Unidad 5</td><td>350 h</td></tr><tr><td>SURA · Grupo 1</td><td>5</td><td>8</td><td>En proceso</td><td>Módulo IV; 2 reconocimientos, 3 pendientes; clase abierta 29 de octubre</td><td>450 h</td></tr><tr><td>SURA · Grupo 2</td><td>1</td><td>Por cuantificar</td><td>En proceso</td><td>IV concluido; II en curso; III, IX, X y XI pendientes</td><td>450 h</td></tr><tr><td>PROCESAR Interno</td><td>29</td><td>Por cuantificar</td><td>En ejecución</td><td>Módulos I, II y III concluidos según tablero principal; 23 activos registrados</td><td>182 h</td></tr></tbody><tfoot><tr><th>Total</th><th>108</th><th>56</th><th colspan="2">9 grupos · horas estimadas</th><th>3,137 h</th></tr></tfoot></table></div></section>
+<section class="mpt-divider" id="mpt">
+<div class="container">
+<span>Documentación transaccional</span>
+<h2>MPT — Manuales de Procedimientos Transaccionales</h2>
+<p>Periodo de análisis: 1 de enero al 15 de diciembre de 2026. Se muestran las actividades documentadas hasta el momento; faltan registros por consolidar. Se atendieron dos Manuales de Procedimientos Transaccionales, con una carga acumulada de 20 horas.</p>
+</div>
+</section>
+<section class="section card">
+<h2>Resumen de MPT</h2>
+<p class="sub">Las 20 horas de trabajo de los MPT se integran a la carga consolidada y al cálculo de capacidad instalada.</p>
+<div class="manual-kpis">
+<div class="manual-kpi"><span>MPT atendidos</span><strong>2</strong><small>Documentos trabajados</small></div>
+<div class="manual-kpi"><span>Horas acumuladas</span><strong>20 h</strong><small>Incluidas en el total consolidado</small></div>
+<div class="manual-kpi"><span>Promedio por MPT</span><strong>10 h</strong><small>Distribución promedio</small></div>
+<div class="manual-kpi"><span>Estado</span><strong>Trabajados</strong><small>Cobertura parcial del periodo general</small></div>
+</div>
+<div class="mpt-grid">
+<article class="mpt-card">
+<h3>Capítulo 6 Apertura de Cuentas</h3>
+<p>Manual de Procedimientos Transaccionales atendido dentro del periodo de análisis.</p>
+<span class="mpt-hours">10 h estimadas</span>
+</article>
+<article class="mpt-card">
+<h3>ISSSTE TOM_I_C3_REGISTRO MENORES EDAD</h3>
+<p>Manual de Procedimientos Transaccionales atendido dentro del periodo de análisis.</p>
+<span class="mpt-hours">10 h estimadas</span>
+</article>
+</div>
+<div class="admin-note" style="margin-top:18px;">
+<strong>Nota de cálculo:</strong> se reportaron 20 horas totales para los dos MPT. Para efectos visuales se presenta un promedio de 10 horas por documento; esta distribución puede ajustarse si posteriormente se cuenta con el desglose real.
+  </div>
+</section>
+<section class="admin-divider" id="administracion">
+<div class="container">
+<span>Gestión interna</span>
+<h2>Actividades administrativas</h2>
+<p>Periodo de análisis: 1 de enero al 15 de diciembre de 2026. Estimación ampliada a 980 h mediante un factor de duplicación de la base de 490 h, pendiente de validación con registros reales.</p>
+</div>
+</section>
+<section class="section card">
+<h2>Resumen de carga administrativa</h2>
+<p class="sub">Las actividades administrativas suman <strong>980.0 horas</strong> y ya se incorporan a la carga consolidada del área.</p>
+<div class="manual-kpis">
+<div class="manual-kpi"><span>Horas administrativas</span><strong>980.0 h</strong><small>Estimación ampliada (×2)</small></div>
+<div class="manual-kpi"><span>Actividades</span><strong>11</strong><small>Categorías cuantificadas</small></div>
+<div class="manual-kpi"><span>Días laborales</span><strong>249</strong><small>Capacidad teórica del periodo general</small></div>
+<div class="manual-kpi"><span>Incidencia en total</span><strong>13.7%</strong><small>980 h ÷ 7,160 h</small></div>
+</div>
+</section>
+<section class="section grid2">
+<div class="card" data-sar-chart="12">
+<h2>Horas por actividad administrativa</h2>
+<p class="sub">Comparativo gráfico de las horas estimadas por actividad.</p>
+<div class="bar-row">
+<div class="bar-label"><span>Estimación de horas</span><strong>278 h</strong></div>
+<div class="track"><div class="bar" style="width:100.0%;background:#475569"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Tablero diario</span><strong>278 h</strong></div>
+<div class="track"><div class="bar" style="width:100.0%;background:#475569"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Publicaciones en Engage</span><strong>168 h</strong></div>
+<div class="track"><div class="bar" style="width:60.4%;background:#475569"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Seguimiento administrativo</span><strong>139 h</strong></div>
+<div class="track"><div class="bar" style="width:50.0%;background:#475569"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Nota directiva</span><strong>52 h</strong></div>
+<div class="track"><div class="bar" style="width:18.7%;background:#475569"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Carga de indicadores</span><strong>28 h</strong></div>
+<div class="track"><div class="bar" style="width:10.1%;background:#475569"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Solicitud de correos de Capital Humano</span><strong>14 h</strong></div>
+<div class="track"><div class="bar" style="width:5.0%;background:#475569"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Atención de foro SIRI</span><strong>14 h</strong></div>
+<div class="track"><div class="bar" style="width:5.0%;background:#475569"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Lineamientos de manuales</span><strong>4 h</strong></div>
+<div class="track"><div class="bar" style="width:1.4%;background:#475569"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Atención a clientes</span><strong>4 h</strong></div>
+<div class="track"><div class="bar" style="width:1.4%;background:#475569"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Levantamiento de flujo</span><strong>1 h</strong></div>
+<div class="track"><div class="bar" style="width:0.4%;background:#475569"></div></div>
+</div>
+</div>
+<div class="card">
+<h2>Carga consolidada por línea</h2>
+<p class="sub">Distribución de capacitación, manuales y actividades administrativas.</p>
+<div class="donut-wrap" data-sar-chart="13">
+<div class="admin-consolidated split-donut" style="background:conic-gradient(#1f5b83 0% 43.812849%,#ef8354 43.812849% 86.033520%,#8b5cf6 86.033520% 86.312849%,#475569 86.312849% 100%);"></div>
+<div class="legend">
+<div class="legend-item"><span class="dot" style="background:#1f5b83"></span>Capacitación — 3,137 h (43.8%)</div>
+<div class="legend-item"><span class="dot" style="background:#ef8354"></span>Manuales — 3,023 h (42.2%)</div>
+<div class="legend-item"><span class="dot" style="background:#8b5cf6"></span>MPT — 20 h (0.3%)</div><div class="legend-item"><span class="dot" style="background:#475569"></span>Administración — 980 h (13.7%)</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section card">
+<h2>Detalle de actividades administrativas</h2>
+<p class="sub">Estimación ampliada por actividad: se duplica la base original para el periodo general, sin afirmar que las horas hayan sido ejecutadas.</p>
+<div class="admin-grid">
+<article class="admin-card">
+<div class="admin-card-head">
+<div>
+<h3>Estimación de horas</h3>
+<p><strong>Frecuencia:</strong> 1 hora diaria. <strong>Base de cálculo:</strong> 139 días laborales. · Estimación ampliada: base × 2.</p>
+</div>
+<span class="admin-hours">278 h</span>
+</div>
+</article>
+<article class="admin-card">
+<div class="admin-card-head">
+<div>
+<h3>Nota directiva</h3>
+<p><strong>Frecuencia:</strong> 2 horas cada 15 días. <strong>Base de cálculo:</strong> 13 entregas estimadas. · Estimación ampliada: base × 2.</p>
+</div>
+<span class="admin-hours">52 h</span>
+</div>
+</article>
+<article class="admin-card">
+<div class="admin-card-head">
+<div>
+<h3>Carga de indicadores</h3>
+<p><strong>Frecuencia:</strong> 2 horas mensuales. <strong>Base de cálculo:</strong> 7 meses. · Estimación ampliada: base × 2.</p>
+</div>
+<span class="admin-hours">28 h</span>
+</div>
+</article>
+<article class="admin-card">
+<div class="admin-card-head">
+<div>
+<h3>Tablero diario</h3>
+<p><strong>Frecuencia:</strong> 1 hora diaria. <strong>Base de cálculo:</strong> 139 días laborales. · Estimación ampliada: base × 2.</p>
+</div>
+<span class="admin-hours">278 h</span>
+</div>
+</article>
+<article class="admin-card">
+<div class="admin-card-head">
+<div>
+<h3>Publicaciones en Engage</h3>
+<p><strong>Frecuencia:</strong> 1 hora, 3 días por semana. <strong>Base de cálculo:</strong> 84 publicaciones estimadas. · Estimación ampliada: base × 2.</p>
+</div>
+<span class="admin-hours">168 h</span>
+</div>
+</article>
+<article class="admin-card">
+<div class="admin-card-head">
+<div>
+<h3>Lineamientos de manuales</h3>
+<p><strong>Frecuencia:</strong> 2 horas ejecutadas. <strong>Base de cálculo:</strong> 24 horas previstas, sujeto a cambios. · Estimación ampliada: base × 2.</p>
+</div>
+<span class="admin-hours">4 h</span>
+</div>
+</article>
+<article class="admin-card">
+<div class="admin-card-head">
+<div>
+<h3>Seguimiento administrativo</h3>
+<p><strong>Frecuencia:</strong> 30 minutos diarios. <strong>Base de cálculo:</strong> 139 días laborales. · Estimación ampliada: base × 2.</p>
+</div>
+<span class="admin-hours">139 h</span>
+</div>
+</article>
+<article class="admin-card">
+<div class="admin-card-head">
+<div>
+<h3>Atención a clientes</h3>
+<p><strong>Frecuencia:</strong> 2 horas registradas. <strong>Base de cálculo:</strong> Actividad esporádica. · Estimación ampliada: base × 2.</p>
+</div>
+<span class="admin-hours">4 h</span>
+</div>
+</article>
+<article class="admin-card">
+<div class="admin-card-head">
+<div>
+<h3>Levantamiento de flujo</h3>
+<p><strong>Frecuencia:</strong> 30 minutos registrados. <strong>Base de cálculo:</strong> Vinculado a una solicitud aprobada. · Estimación ampliada: base × 2.</p>
+</div>
+<span class="admin-hours">1 h</span>
+</div>
+</article>
+<article class="admin-card">
+<div class="admin-card-head">
+<div>
+<h3>Solicitud de correos de Capital Humano</h3>
+<p><strong>Frecuencia:</strong> 1 hora al inicio de cada mes. <strong>Base de cálculo:</strong> 7 meses. · Estimación ampliada: base × 2.</p>
+</div>
+<span class="admin-hours">14 h</span>
+</div>
+</article>
+<article class="admin-card">
+<div class="admin-card-head">
+<div>
+<h3>Atención de foro SIRI</h3>
+<p><strong>Frecuencia:</strong> 1 hora mensual. <strong>Base de cálculo:</strong> 7 meses. · Estimación ampliada: base × 2.</p>
+</div>
+<span class="admin-hours">14 h</span>
+</div>
+</article>
+</div>
+<div class="admin-note">Criterio aplicado: se duplica proporcionalmente cada una de las 11 actividades de la base original. Las frecuencias y registros originales se conservan como referencia; la ampliación requiere validación y no constituye horas reales.</div>
+</section>
+<section class="section card" id="metodologia">
+<h2>Metodología, alcance y nivel de certeza</h2>
+<p class="sub">Esta sección explica, en lenguaje sencillo, cómo deben interpretarse las cifras del dashboard y cuáles requieren validación adicional.</p>
+<div class="admin-grid">
+<article class="admin-card"><div class="admin-card-head"><div><h3>Horas registradas</h3><p>Corresponden a actividades con una cifra identificada o calculada mediante una frecuencia definida. Se incluyen capacitación, manuales, sesiones, MPT y administración.</p></div><span class="admin-hours">Base actual</span></div></article>
+<article class="admin-card"><div class="admin-card-head"><div><h3>Horas estimadas</h3><p>Incluyen cálculos por frecuencia y asignaciones estimadas por actividad. Las 1,500 h de INBURSA y SURA corresponden a totales aprobados, distribuidos por actividad; no son bitácoras reales.</p></div><span class="admin-hours">Validar</span></div></article>
+<article class="admin-card"><div class="admin-card-head"><div><h3>Horas reales pendientes</h3><p>Se utilizan 2,288 h estimadas de proyectos dentro de un solo consolidado. Tres registros todavía siguen sin estimación; no son horas reales.</p></div><span class="admin-hours">Pendiente</span></div></article>
+<article class="admin-card"><div class="admin-card-head"><div><h3>Sesiones de manuales</h3><p>Las 735 horas provienen de una semana representativa ampliada de 15 horas multiplicada por 49 semanas. Conviene reemplazar esta estimación con la exportación real del calendario de Teams.</p></div><span class="admin-hours">Estimación</span></div></article>
+<article class="admin-card"><div class="admin-card-head"><div><h3>Capacidad instalada</h3><p>Capacidad teórica ampliada: 3 personas × 249 días de lunes a viernes × 8 h = 5,976 h, sin descontar festivos ni ausencias. Periodo general: 1 de enero al 15 de diciembre de 2026.</p></div><span class="admin-hours">5,976 h</span></div></article>
+<article class="admin-card"><div class="admin-card-head"><div><h3>Utilización y sobrecarga</h3><p>Utilización estimada: 7,160 ÷ 5,976 = 119.8%. Sobrecarga estimada: 1,184 h (148 jornadas-persona o 29.6 semanas-persona). Cobertura parcial; pendiente de validar horas reales.</p></div><span class="admin-hours">119.8% parcial</span></div></article>
+</div>
+<div class="admin-note"><strong>Lectura recomendada:</strong> el corte histórico demuestra sobrecarga frente a la capacidad teórica. La actualización ampliada es parcial; para decisiones laborales deben consolidarse horas reales, estimadas, actividades simultáneas y registros individuales.</div>
+</section>
+<section class="section card">
+<h2>Indicadores recomendados para la siguiente versión</h2>
+<div class="manual-table-wrap">
+<table class="manual-table">
+<thead><tr><th>Indicador</th><th>Qué responde</th><th>Dato requerido</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>Horas reales por persona</td><td>Quién ejecutó la carga y cómo se distribuyó.</td><td>Bitácora individual o Timesheet.</td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>Horas estimadas vs. reales</td><td>Qué tan precisa es la planeación.</td><td>Estimación inicial y cierre real por actividad.</td><td><span class="real-hours-pending">Pendiente</span></td></tr>
+<tr><td>Entregables concluidos</td><td>Qué resultados se obtuvieron, además de invertir horas.</td><td>Fecha, tipo, cliente y estatus del entregable.</td><td>Incorporar</td></tr>
+<tr><td>Cumplimiento de fechas</td><td>Qué porcentaje se entregó dentro del plazo.</td><td>Fecha compromiso y fecha real.</td><td>Incorporar</td></tr>
+<tr><td>Horas por participante</td><td>Cuánto esfuerzo demanda cada población atendida.</td><td>Horas del proyecto y participantes únicos.</td><td>Calculable</td></tr>
+<tr><td>Reprocesos y observaciones</td><td>Cuánto tiempo se destina a correcciones.</td><td>Número de rondas y horas de ajuste.</td><td>Incorporar</td></tr>
+<tr><td>Automatización e IA</td><td>Qué tiempo se ahorra mediante herramientas digitales.</td><td>Tiempo anterior, tiempo actual y actividad.</td><td>Incorporar</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<div class="footer">Dashboard ejecutivo del Área de Formación SAR · Diseño institucional basado en la identidad visual de Formación SAR.</div>
+</main>
+<script>(()=>{const tz='America/Mexico_City';const time=new Intl.DateTimeFormat('es-MX',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});const date=new Intl.DateTimeFormat('es-MX',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'});function tick(){const now=new Date();document.getElementById('cdmx-clock').textContent=time.format(now);document.getElementById('cdmx-date').textContent=date.format(now);}tick();setInterval(tick,1000);})();</script><script id="interactive-charts-js">
+(()=>{const q=(sel,root=document)=>Array.from(root.querySelectorAll(sel));const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tip=document.createElement('div');tip.className='chart-tip';tip.hidden=true;tip.setAttribute('role','status');document.body.append(tip);let locked=null;
+const clean=t=>t.replace(/\s+/g,' ').trim();function hide(){tip.hidden=true}function show(el){tip.textContent=el.dataset.chartDetail;tip.hidden=false;const r=el.getBoundingClientRect();const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+(r.width-w)/2))+'px';tip.style.top=Math.max(8,r.top-h-9>8?r.top-h-9:Math.min(innerHeight-h-8,r.bottom+9))+'px'}
+function unlock(){if(locked){locked.classList.remove('active-chart');locked.setAttribute('aria-pressed','false');locked=null}hide()}
+function interactive(el,detail){if(!detail)return;el.dataset.chartDetail=detail;el.classList.add('chart-interactive');el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',detail);el.setAttribute('aria-pressed','false');el.addEventListener('mouseenter',()=>{if(!locked)show(el)});el.addEventListener('mouseleave',()=>{if(!locked)hide()});el.addEventListener('focus',()=>{if(!locked)show(el)});el.addEventListener('blur',()=>{if(!locked)hide()});function toggle(){if(locked===el){unlock();return}unlock();locked=el;el.classList.add('active-chart');el.setAttribute('aria-pressed','true');show(el)}el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}})}
+q('.bar-row').forEach(el=>interactive(el,clean(el.querySelector('.bar-label')?.innerText||el.innerText)));
+q('.module-col').forEach(el=>{const b=el.querySelector('.module-bar');if(b)interactive(el,'Módulo '+clean(el.querySelector('.module-lbl')?.innerText||'')+' · '+(b.classList.contains('done')?'Concluido':'No marcado como concluido'))});
+q('.donut,.split-donut,.project-donut').forEach(el=>{const items=q('.legend-item',el.parentElement);interactive(el,items.map(x=>clean(x.innerText)).join('\n'));items.forEach(x=>interactive(x,clean(x.innerText)))});
+document.addEventListener('click',e=>{if(!e.target.closest('.chart-interactive'))unlock()});document.addEventListener('keydown',e=>{if(e.key==='Escape')unlock()});window.addEventListener('scroll',()=>{if(locked)show(locked);else hide()},{passive:true});window.addEventListener('resize',()=>{if(locked)show(locked)});
+})();</script>
+<script>(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const ns='http://www.w3.org/2000/svg';
+const groups=[];
+const rings=[...document.querySelectorAll('.donut,.split-donut,.project-donut')];
+for(const el of rings){
+ const gradient=getComputedStyle(el).backgroundImage;
+ const matches=[...gradient.matchAll(/(rgba?\([^)]*\)|#[\da-f]+)\s+([\d.]+)%?\s+([\d.]+)%/gi)];
+ if(!matches.length)continue;
+ const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('class','sar-data-ring');svg.setAttribute('aria-hidden','true');
+ const radius=41.43,C=2*Math.PI*radius;const parts=[];
+ for(const m of matches){const start=+m[2],end=+m[3];const c=document.createElementNS(ns,'circle');c.setAttribute('cx','50');c.setAttribute('cy','50');c.setAttribute('r',radius);c.setAttribute('stroke',m[1]);c.setAttribute('transform','rotate('+(-90+start*3.6)+' 50 50)');const length=(end-start)*C/100;c.setAttribute('stroke-dasharray',length+' '+C);svg.append(c);parts.push({c,start,end,length});}
+ el.style.setProperty('--sar-original',gradient);el.classList.add('sar-ring-ready');el.prepend(svg);
+ groups.push({el,paint:p=>parts.forEach(({c,start,end,length})=>{const shown=Math.max(0,Math.min(length,(p*100-start)*C/100));c.setAttribute('stroke-dasharray',shown+' '+C);c.style.visibility=shown>0?'visible':'hidden';})});
+}
+for(const el of document.querySelectorAll('.bar-row,.module-chart,.progress,.line-chart')){
+ const bars=[...el.querySelectorAll('.bar,.module-bar,.fill')];
+ if(bars.length){groups.push({el,paint:p=>bars.forEach(b=>b.style.transform=b.classList.contains('module-bar')?'scaleY('+p+')':'scaleX('+p+')')});continue;}
+ const points=el.querySelector('.points');if(points)groups.push({el,paint:p=>points.style.clipPath='inset(0 '+(100-100*p)+'% 0 0)'});
+}
+const active=new Map();function stop(g){if(active.has(g))cancelAnimationFrame(active.get(g));active.delete(g);g.paint(1);}
+function play(g){stop(g);if(reduce.matches)return;const start=performance.now();g.paint(0);function frame(now){let t=Math.min(1,(now-start)/1800);g.paint(1-Math.pow(1-t,3));if(t<1)active.set(g,requestAnimationFrame(frame));else active.delete(g);}active.set(g,requestAnimationFrame(frame));}
+const byEl=new Map(groups.map(g=>[g.el,g]));const obs=new IntersectionObserver(entries=>{for(const e of entries){const g=byEl.get(e.target);if(e.isIntersecting)play(g);else stop(g);}},{threshold:0.12});groups.forEach(g=>obs.observe(g.el));window.addEventListener('beforeprint',()=>groups.forEach(stop));
+})();</script></body>
+</html>
